@@ -103,7 +103,24 @@ a:focus-visible,summary:focus-visible{outline:3px solid #3cae9a;outline-offset:5
 .ll-book-mini .book-date{font-size:11px;color:var(--teal);font-weight:650;margin:5px 0 0}
 @media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cards{grid-template-columns:1fr;gap:9px}.main{padding:20px 0 28px}.card{padding:14px}.card h2{font-size:20px}.card .milestone strong{font-size:27px}}
-</style><style>html{scroll-padding-top:140px}.skip:focus,.skip-link:focus{z-index:801}@media(max-width:960px){html{scroll-padding-top:85px}}@media(max-height:320px){.ll-header{position:relative}}</style></head>
+</style><style>html{scroll-padding-top:140px}.skip:focus,.skip-link:focus{z-index:801}@media(max-width:960px){html{scroll-padding-top:85px}}@media(max-height:320px){.ll-header{position:relative}}</style><script>
+/* Stable homepage shortcuts, independent of the hosting domain. */
+(function () {
+  "use strict";
+  const routes = new Map([
+    ["#parkruns", "parkruns.html"],
+    ["#marathons", "marathons.html"],
+    ["#research", "research/index.html"],
+    ["#monograph", "research/monograph/index.html"]
+  ]);
+  function followShortcut() {
+    const destination = routes.get(window.location.hash.toLowerCase());
+    if (destination) window.location.replace(new URL(destination, window.location.href).href);
+  }
+  followShortcut();
+  window.addEventListener("hashchange", followShortcut);
+})();
+</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="ll-header"><div class="ll-shell"><div class="ll-bar"><a class="ll-brand" href="index.html" aria-label="Leo Lundy, PhD home">LEO <span>LUNDY, PhD</span></a><nav class="ll-primary" aria-label="Site navigation"><a href="index.html" aria-current="page">Home</a><a href="research/index.html">Research</a><a href="research/monograph/index.html">Monograph</a><a href="marathons.html">Marathons</a><a href="parkruns.html">Parkruns</a><a class="ll-contact" href="research/contact/index.html">Contact</a></nav><details class="ll-mobile"><summary>Menu</summary><nav class="ll-mobile-panel" aria-label="Site navigation"><a href="index.html" aria-current="page">Home</a><a href="research/index.html">Research</a><a href="research/monograph/index.html">Monograph</a><a href="marathons.html">Marathons</a><a href="parkruns.html">Parkruns</a><a class="ll-contact" href="research/contact/index.html">Contact</a></nav></details></div></div></div>
@@ -117,23 +134,23 @@ a:focus-visible,summary:focus-visible{outline:3px solid #3cae9a;outline-offset:5
 </header>
 <main class="main" id="main" tabindex="-1">
   <div class="wrap cards">
-    <a class="card" href="research/" aria-labelledby="research-title research-action">
+    <a class="card" id="research" href="research/" aria-labelledby="research-title research-action">
       <h2 id="research-title">Research</h2>
       <p class="context">Multi-Marathon Study, publications, collaborations and media.</p>
       <div class="action" id="research-action"><span>Explore research</span><span aria-hidden="true">→</span></div>
     </a>
-    <a class="card" href="research/monograph/index.html" aria-labelledby="monograph-title monograph-action">
+    <a class="card" id="monograph" href="research/monograph/index.html" aria-labelledby="monograph-title monograph-action">
       <h2 id="monograph-title">Monograph</h2>
       <div class="ll-book-mini"><img src="research/assets/monograph/front-cover.webp" alt="Book cover of Successful Ageing Under Extreme Endurance"><div><p class="context">Successful Ageing Under Extreme Endurance</p><p class="book-date">Forthcoming · January 2027</p></div></div>
       <div class="action" id="monograph-action"><span>Explore monograph</span><span aria-hidden="true">→</span></div>
     </a>
-    <a class="card" href="marathons.html" aria-labelledby="marathon-title marathon-action">
+    <a class="card" id="marathons" href="marathons.html" aria-labelledby="marathon-title marathon-action">
       <h2 id="marathon-title">Marathons</h2>
       <p class="milestone"><strong>400+</strong><span>Marathons and ultras</span></p>
       <p class="context">Race records, destinations and challenges.</p>
       <div class="action" id="marathon-action"><span>Explore marathons</span><span aria-hidden="true">→</span></div>
     </a>
-    <a class="card" href="parkruns.html" aria-labelledby="parkrun-title parkrun-action">
+    <a class="card" id="parkruns" href="parkruns.html" aria-labelledby="parkrun-title parkrun-action">
       <h2 id="parkrun-title">Parkruns</h2>
       <p class="milestone"><strong>100+</strong><span>Completed parkruns</span></p>
       <p class="context">Results, locations and personal challenges.</p>
