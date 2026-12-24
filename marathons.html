@@ -491,6 +491,8 @@ const yearEl=document.getElementById('year'),typeEl=document.getElementById('typ
      loaded=true;
    }
    globalView.classList.add('is-hidden');
+   const az=document.getElementById('marathonAZ');
+   if(az)countyView.before(az);
    countyView.style.display='block';
    navGlobal.classList.remove('active'); navGlobal.removeAttribute('aria-current'); navCounty.classList.add('active'); navCounty.setAttribute('aria-current','page');
    window.scrollTo({top:0,left:0,behavior:'auto'});
@@ -498,6 +500,8 @@ const yearEl=document.getElementById('year'),typeEl=document.getElementById('typ
  }
  function back(){
    countyView.style.display='none';
+   const az=document.getElementById('marathonAZ');
+   if(az)countyView.after(az);
    globalView.classList.remove('is-hidden');
    navCounty.classList.remove('active'); navCounty.removeAttribute('aria-current'); navGlobal.classList.add('active'); navGlobal.setAttribute('aria-current','page');
    window.scrollTo({top:0,left:0,behavior:'auto'});
@@ -793,12 +797,18 @@ button.mc-bar-row:hover,button.mc-bar-row[aria-pressed=true]{border-color:#82d8d
   add(name,icon,a.filter(x=>x.e).length,letters.length,letters.split('').join(' · '),'Spell '+letters+' using the first letter of different individual event titles, ignoring an initial “The” and the organiser or race-series name. This counts event titles, not verified unique courses.',a.map(x=>x.e?sample(x.e.r,x.k+' — '+x.e.r.venue,x.e.title):{label:x.k,value:'Missing',info:''}));
  }
  nameChallenge('Name Badge — LEO','LEO','LEO');nameChallenge('Namely','ABC','LEOLUNDY');nameChallenge('MARATHON','M','MARATHON');
- function funChallenge(name,icon,letters,summary,rule,theme){
+ function funChallenge(name,icon,letters,summary,rule,theme,preferredEvents={}){
   const a=spell(letters);
+  for(const [index,id] of Object.entries(preferredEvents)){
+   const slot=a[Number(index)];
+   if(!slot)continue;
+   const e=eventEntries.find(e=>e.r.id===id&&e.title.toUpperCase().startsWith(slot.k));
+   if(e&&!a.some((x,i)=>i!==Number(index)&&x.e?.title.toLowerCase()===e.title.toLowerCase()))slot.e=e;
+  }
   add(name,icon,a.filter(x=>x.e).length,letters.length,summary,rule+' Different individual event titles qualify; race-series prefixes do not.',a.map(x=>({...x.e?sample(x.e.r,x.k+' — '+x.e.r.venue,x.e.title):{label:x.k,value:'Missing',info:''},letter:x.k,event:x.e?.r.venue||'Needed'})),{type:theme});
  }
  funChallenge('Pirates','🏴‍☠️','CCCCCCCR','Seven Cs and an R','Collect seven different C events and one R event.','pirate');
- funChallenge('Old MacDonald','🐄','EIEIO','E · I · E · I · O','Collect two different E events, two different I events and one O event.','farm');
+ funChallenge('Old MacDonald','🐄','EIEIO','E · I · E · I · O','Collect two different E events, two different I events and one O event.','farm',{1:406,3:197});
  funChallenge('Bee Gees','🪩','BBBGGG','Three Bs and three Gs','Collect three different B events and three different G events.','disco');
  funChallenge('Snakes','🐍','SSSSSSSSSS','Ten S events','Collect ten different S events.','snake');
  const creatureTargets=[['Cow','🐄',/\bcow\b/i],['Shark','🦈',/shark/i],['Dragon','🐉',/dragon/i],['Rabbit','🐇',/rabbit/i],['Bear','🐻',/\bbear\b/i]];
