@@ -111,6 +111,38 @@
 }
 </style>
 <style>.skip:focus{z-index:801}html{scroll-padding-top:100px}</style>
+<style>
+/* Keep the book title and link clear of the cover on narrow screens. */
+@media(max-width:600px){
+  .book-feature{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:7px;row-gap:5px;align-items:start}
+  .book-feature .feature-content{display:contents}
+  .book-feature h2{grid-column:1/-1;grid-row:1;font-size:clamp(16px,5.4vw,21px);margin:0;min-width:0}
+  .book-feature img{grid-column:1;grid-row:2;align-self:center;max-width:100%}
+  .book-feature p{grid-column:2;grid-row:2;min-width:0;margin:0;overflow-wrap:break-word}
+  .book-feature .tile-action{grid-column:1/-1;grid-row:3;align-self:end;justify-self:start;margin-top:0;max-width:100%;white-space:normal}
+}
+</style>
+<script>
+/* Preserve direct bookmarks from the former one-page website. */
+(function(){
+  function redirectLegacyBookmark(){
+    var slug=location.hash.slice(1).toLowerCase();
+    var pages={
+      marathons:'marathons.html',
+      parkrun:'parkruns.html',
+      parkruns:'parkruns.html',
+      research:'research/',
+      monograph:'research/monograph/',
+      contact:'research/contact/'
+    };
+    if(Object.prototype.hasOwnProperty.call(pages,slug)){
+      location.replace(new URL(pages[slug],location.href).href);
+    }
+  }
+  redirectLegacyBookmark();
+  window.addEventListener('hashchange',redirectLegacyBookmark);
+})();
+</script>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a><div class="ll-header" role="banner"><div class="ll-shell"><div class="ll-bar"><a class="ll-brand" href="index.html" aria-label="Leo Lundy, PhD home">LEO <span>LUNDY, PhD</span></a><nav class="ll-primary" aria-label="Site navigation"><a href="index.html" aria-current="page">Home</a><a href="research/index.html">Research</a><a href="research/monograph/index.html">Monograph</a><a href="marathons.html">Marathons</a><a href="parkruns.html">Parkruns</a><a class="ll-contact" href="research/contact/index.html">Contact</a></nav><details class="ll-mobile"><summary>Menu</summary><nav class="ll-mobile-panel" aria-label="Site navigation"><a href="index.html" aria-current="page">Home</a><a href="research/index.html">Research</a><a href="research/monograph/index.html">Monograph</a><a href="marathons.html">Marathons</a><a href="parkruns.html">Parkruns</a><a class="ll-contact" href="research/contact/index.html">Contact</a></nav></details></div></div></div>
 <main id="main"><section class="hero"><div class="stage"><div class="globe" id="globe"><canvas id="earth" aria-hidden="true"></canvas><canvas id="points" tabindex="0" aria-label="Interactive Earth globe. Arrow keys rotate, plus and minus zoom. Visit Marathons for the complete event record."></canvas><div class="viewlabel" id="viewlabel">Ireland & Britain</div><div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div><div class="tip" id="tip" role="region" aria-label="Marathon details"></div><div class="notice" id="notice"><img id="backup" alt="Cloud-free Earth texture"><div>3D graphics unavailable in this browser. Use the Marathons link to explore the complete event record.</div></div></div>
