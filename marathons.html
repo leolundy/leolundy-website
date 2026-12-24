@@ -491,8 +491,6 @@ const yearEl=document.getElementById('year'),typeEl=document.getElementById('typ
      loaded=true;
    }
    globalView.classList.add('is-hidden');
-   const az=document.getElementById('marathonAZ');
-   if(az)countyView.before(az);
    countyView.style.display='block';
    navGlobal.classList.remove('active'); navGlobal.removeAttribute('aria-current'); navCounty.classList.add('active'); navCounty.setAttribute('aria-current','page');
    window.scrollTo({top:0,left:0,behavior:'auto'});
@@ -500,8 +498,6 @@ const yearEl=document.getElementById('year'),typeEl=document.getElementById('typ
  }
  function back(){
    countyView.style.display='none';
-   const az=document.getElementById('marathonAZ');
-   if(az)countyView.after(az);
    globalView.classList.remove('is-hidden');
    navCounty.classList.remove('active'); navCounty.removeAttribute('aria-current'); navGlobal.classList.add('active'); navGlobal.setAttribute('aria-current','page');
    window.scrollTo({top:0,left:0,behavior:'auto'});
