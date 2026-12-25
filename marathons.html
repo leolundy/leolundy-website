@@ -557,7 +557,25 @@ body #azDialog h3,body #mc-dialog h3,body #cpTitle{overflow-wrap:anywhere}
  #drawer.venue-drawer{right:10px;bottom:10px;width:calc(100% - 20px);padding:12px}
 }
 </style>
-</head><body><a class="ll-skip" href="#ll-main-content">Skip to content</a><div class="ll-header"><div class="ll-shell"><div class="ll-bar"><a class="ll-brand" href="index.html" aria-label="Leo Lundy, PhD home">LEO <span>LUNDY, PhD</span></a><nav class="ll-primary" aria-label="Site navigation"><a href="index.html">Home</a><a href="research/index.html">Research</a><a href="research/monograph/index.html">Monograph</a><a href="marathons.html" aria-current="page">Marathons</a><a href="parkruns.html">Parkruns</a><a class="ll-contact" href="research/contact/index.html">Contact</a></nav><details class="ll-mobile"><summary>Menu</summary><nav class="ll-mobile-panel" aria-label="Site navigation"><a href="index.html">Home</a><a href="research/index.html">Research</a><a href="research/monograph/index.html">Monograph</a><a href="marathons.html" aria-current="page">Marathons</a><a href="parkruns.html">Parkruns</a><a class="ll-contact" href="research/contact/index.html">Contact</a></nav></details></div></div></div><div class="page" role="main" id="ll-main-content" tabindex="-1"><h1 class="ll-sr-only">Marathons &amp; Ultras</h1><nav class="worldNav" aria-label="Marathon shortcuts"><div class="worldNavTitle"><b>Marathons &amp; Ultras</b><a class="ll-az-jump" href="#marathonAZ">A–Z challenges ↓</a></div></nav><div id="globalWorld" class="worldView"><div class="map-dashboard"><section class="mapcard" aria-label="Interactive marathon map"><div class="controls" hidden aria-hidden="true"><div class="control"><label>Year</label><select id="year"><option value="">All years</option></select></div><div class="control"><label>Type</label><select id="type"><option value="">All types</option><option>Road</option><option>Trail</option><option>Ultra</option></select></div><div class="control"><label>Challenge</label><select id="challenge"><option value="">All challenges</option><option value="alphabet">A–Z 1 · GMC vetted</option><option value="name">Name · LEO LUNDY</option><option value="county">British Isles County Challenge</option><option value="grandslam">Grand Slam · 100 Road · 100 Trail · 100 Ultra</option><option value="50">50 Marathons</option><option value="100">100 Marathons</option><option value="100in100">100 in 100 Weeks</option><option value="10in10">10 in 10 Days</option><option value="52in52">52 in 52 Weeks</option><option value="100countries">100 Marathons · Multiple Countries</option></select></div></div><div class="map-viewbar">
+<style id="marathon-compact-mobile-controls">
+/* Only the mobile controls change; the map's dimensions and behaviour are preserved. */
+#resetViewMobile{display:none}
+@media(max-width:560px){
+ .worldNavTitle{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;width:100%;align-items:center}
+ body .worldNavTitle b{font-size:clamp(12px,3.55vw,14px)!important;line-height:1.2!important;min-width:0;margin:0}
+ .worldNavTitle .ll-az-jump{display:inline-flex;align-items:center;justify-content:center;min-height:32px;box-sizing:border-box;font-size:11px;padding:5px 6px;white-space:nowrap}
+ #resetViewMobile{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:32px;font-size:11px;padding:5px 6px;white-space:nowrap}
+ #resetView{display:none!important}
+ .map-viewbar .map-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;flex:1 0 100%}
+ .map-viewbar .map-region{min-width:0;min-height:34px;padding:7px 3px;font-size:11px}
+}
+@media(max-width:350px){
+ body .worldNavTitle b{font-size:12px!important}
+ .worldNavTitle .ll-az-jump,#resetViewMobile{font-size:10px;padding-left:4px;padding-right:4px}
+ .map-viewbar .map-region{font-size:10px}
+}
+</style>
+</head><body><a class="ll-skip" href="#ll-main-content">Skip to content</a><div class="ll-header"><div class="ll-shell"><div class="ll-bar"><a class="ll-brand" href="index.html" aria-label="Leo Lundy, PhD home">LEO <span>LUNDY, PhD</span></a><nav class="ll-primary" aria-label="Site navigation"><a href="index.html">Home</a><a href="research/index.html">Research</a><a href="research/monograph/index.html">Monograph</a><a href="marathons.html" aria-current="page">Marathons</a><a href="parkruns.html">Parkruns</a><a class="ll-contact" href="research/contact/index.html">Contact</a></nav><details class="ll-mobile"><summary>Menu</summary><nav class="ll-mobile-panel" aria-label="Site navigation"><a href="index.html">Home</a><a href="research/index.html">Research</a><a href="research/monograph/index.html">Monograph</a><a href="marathons.html" aria-current="page">Marathons</a><a href="parkruns.html">Parkruns</a><a class="ll-contact" href="research/contact/index.html">Contact</a></nav></details></div></div></div><div class="page" role="main" id="ll-main-content" tabindex="-1"><h1 class="ll-sr-only">Marathons &amp; Ultras</h1><nav class="worldNav" aria-label="Marathon shortcuts"><div class="worldNavTitle"><b>Marathons &amp; Ultras</b><a class="ll-az-jump" href="#marathonAZ">A–Z challenges ↓</a><button type="button" class="map-reset" id="resetViewMobile" aria-label="Reset to normal marathon map">↺ Reset view</button></div></nav><div id="globalWorld" class="worldView"><div class="map-dashboard"><section class="mapcard" aria-label="Interactive marathon map"><div class="controls" hidden aria-hidden="true"><div class="control"><label>Year</label><select id="year"><option value="">All years</option></select></div><div class="control"><label>Type</label><select id="type"><option value="">All types</option><option>Road</option><option>Trail</option><option>Ultra</option></select></div><div class="control"><label>Challenge</label><select id="challenge"><option value="">All challenges</option><option value="alphabet">A–Z 1 · GMC vetted</option><option value="name">Name · LEO LUNDY</option><option value="county">British Isles County Challenge</option><option value="grandslam">Grand Slam · 100 Road · 100 Trail · 100 Ultra</option><option value="50">50 Marathons</option><option value="100">100 Marathons</option><option value="100in100">100 in 100 Weeks</option><option value="10in10">10 in 10 Days</option><option value="52in52">52 in 52 Weeks</option><option value="100countries">100 Marathons · Multiple Countries</option></select></div></div><div class="map-viewbar">
  <div class="map-regions" role="group" aria-label="Map view presets">
   <button type="button" class="map-region" data-region="ireland" aria-pressed="false">Ireland</button>
   <button type="button" class="map-region" data-region="britain" aria-pressed="false">Britain</button>
@@ -565,7 +583,7 @@ body #azDialog h3,body #mc-dialog h3,body #cpTitle{overflow-wrap:anywhere}
   <button type="button" class="map-region" data-region="world" aria-pressed="false">Worldwide</button>
  </div>
  <button type="button" class="map-reset" id="resetView" aria-label="Reset to normal marathon map">↺ Reset view</button>
-</div><div class="mapwrap"><div id="map" aria-label="Marathon event locations on an interactive map"></div><div class="count" id="count">415 completed events</div><div id="drawer"><button class="close" id="closeDrawer">×</button><div id="dc"></div></div></div><div class="legend" id="marathonLegend"><span><i class="road"></i>Road</span><span><i class="trail"></i>Trail</span><span><i class="ultra"></i>Ultra / 50K+</span><span class="venue-legend"><span class="venue-legend-mark" aria-hidden="true">#</span>Venue event count</span></div><div class="legend county-legend" id="countyLegend" hidden><div class="county-legend-key"><span><i style="background:#d7aa31"></i>England 25/47</span><span><i style="background:#277765"></i>Ireland 24/26</span><span><i style="background:#376996"></i>Northern Ireland 5/6</span><span><i style="background:#7e5b9a"></i>Scotland 1/33</span><span><i style="background:#c56651"></i>Wales 2/22</span><span><i style="background:#b5487b"></i>Islands 1/4</span></div><div class="county-legend-explain">Number = finishes in a county · Group = multiple counties</div></div></section><section class="summary map-summary" aria-label="Marathon summary">
+</div><div class="mapwrap"><div id="map" aria-label="Marathon event locations on an interactive map"></div><div class="count" id="count">415 completed events</div><div id="drawer"><button class="close" id="closeDrawer">×</button><div id="dc"></div></div></div><div class="legend" id="marathonLegend"><span><i class="road"></i>Road</span><span><i class="trail"></i>Trail</span><span><i class="ultra"></i>Ultra / 50K+</span><span class="venue-legend"><span class="venue-legend-mark" aria-hidden="true">#</span>Area event count</span></div><div class="legend county-legend" id="countyLegend" hidden><div class="county-legend-key"><span><i style="background:#d7aa31"></i>England 25/47</span><span><i style="background:#277765"></i>Ireland 24/26</span><span><i style="background:#376996"></i>Northern Ireland 5/6</span><span><i style="background:#7e5b9a"></i>Scotland 1/33</span><span><i style="background:#c56651"></i>Wales 2/22</span><span><i style="background:#b5487b"></i>Islands 1/4</span></div><div class="county-legend-explain">Number = finishes in a county · Group = multiple counties</div></div></section><section class="summary map-summary" aria-label="Marathon summary">
  <button type="button" class="box summary-total" id="completedReset" title="Reset to marathon map" aria-label="415 completed events — reset to normal marathon map"><span class="metric-label">Completed events <span class="metric-reset-symbol" aria-hidden="true">↺</span></span><b id="shown">415</b><span class="metric-caption">Marathons &amp; ultras</span></button>
  <div class="box summary-pb"><span class="metric-label">Marathon PB</span><b id="marathonPB">3:33:45</b><span class="metric-caption">Great Limerick Run · 2013</span></div>
  <button type="button" class="box summary-county" id="countySummary" aria-pressed="false" aria-label="Open County Challenge, 58 of 138 completed">
@@ -762,6 +780,23 @@ function clearMapFilters(){
  F={year:'',type:'',challenge:''};
  yearEl.value='';typeEl.value='';challengeEl.value='';
 }
+function returnToMapView(){
+ requestAnimationFrame(()=>{
+  const mapWrap=document.querySelector('.map-dashboard .mapwrap');
+  const header=document.querySelector('.ll-header');
+  let top=0;
+  if(mapWrap){
+   const rect=mapWrap.getBoundingClientRect();
+   const viewportHeight=window.visualViewport?.height||window.innerHeight;
+   const headerHeight=header?header.getBoundingClientRect().height:0;
+   // Prefer the original page-top view; on a shorter screen, reveal as much map as fits.
+   const revealBottom=Math.max(0,rect.bottom+window.scrollY-viewportHeight+8);
+   const clearHeader=Math.max(0,rect.top+window.scrollY-headerHeight-8);
+   top=Math.min(revealBottom,clearHeader);
+  }
+  window.scrollTo({top,left:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ });
+}
 function openCountyView(){
  clearMapFilters();
  render(false); // summary figures remain the entire marathon register
@@ -780,7 +815,7 @@ function resetMarathonView(){
  focusRegion('isles',true);
 }
 
-const yearEl=document.getElementById('year'),typeEl=document.getElementById('type'),challengeEl=document.getElementById('challenge'),resetEl=document.getElementById('resetView');const yrs=[...new Set(DATA.map(e=>e.date.slice(0,4)))].filter(y=>/^20\d\d$/.test(y)&&+y<=2026).sort();yrs.forEach(y=>yearEl.insertAdjacentHTML('beforeend',`<option value="${y}">${y}</option>`));yearEl.onchange=e=>{F.year=e.target.value;render(true)};typeEl.onchange=e=>{F.type=e.target.value;render(true)};challengeEl.onchange=e=>{F.challenge=e.target.value;render(true)};resetEl.onclick=resetMarathonView;countySummaryBtn.addEventListener('click',openCountyView);document.getElementById('completedReset').addEventListener('click',resetMarathonView);document.getElementById('closeDrawer').onclick=()=>drawer.style.display='none';selectMapMode('marathons');resetMap();render();
+const yearEl=document.getElementById('year'),typeEl=document.getElementById('type'),challengeEl=document.getElementById('challenge'),resetEl=document.getElementById('resetView');const yrs=[...new Set(DATA.map(e=>e.date.slice(0,4)))].filter(y=>/^20\d\d$/.test(y)&&+y<=2026).sort();yrs.forEach(y=>yearEl.insertAdjacentHTML('beforeend',`<option value="${y}">${y}</option>`));yearEl.onchange=e=>{F.year=e.target.value;render(true)};typeEl.onchange=e=>{F.type=e.target.value;render(true)};challengeEl.onchange=e=>{F.challenge=e.target.value;render(true)};resetEl.onclick=resetMarathonView;document.getElementById('resetViewMobile').addEventListener('click',resetMarathonView);countySummaryBtn.addEventListener('click',()=>{openCountyView();returnToMapView();});document.getElementById('completedReset').addEventListener('click',()=>{resetMarathonView();returnToMapView();});document.getElementById('closeDrawer').onclick=()=>drawer.style.display='none';selectMapMode('marathons');resetMap();render();
 </script>
 <script id="marathon-frame-height">
 (function(){
