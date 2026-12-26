@@ -1366,8 +1366,7 @@ window.initParkrunMap=function(history){
  function venueLinks(venue){
   if(!venue.geo)return '';
   const domain=countryDomain[venue.country],url=domain?'https://'+domain+'/'+venue.geo.slug+'/':'';
-  return '<div class="pr-drawer-links">'+(url&&!venue.geo.closed?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">Official parkrun ↗</a>':'')+
-    (venue.geo.source?'<a target="_blank" rel="noopener noreferrer" href="'+esc(venue.geo.source)+'">Location source ↗</a>':'')+'</div>';
+  return url&&!venue.geo.closed?'<div class="pr-drawer-links"><a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">Official parkrun ↗</a></div>':'';
  }
  function showVenue(venue,fromDirectory=false,trigger=null){
   directoryOpen=false;openDrawer(trigger);
@@ -1437,12 +1436,14 @@ window.initParkrunMap=function(history){
  function manualView(){markPreset(null)}
  // The useful initial extent centres on the Irish and British venues, rather than distant
  // overseas points.  The full island presets are consistent with the marathon dashboard.
- const presets={home:[[49.7,-10.85],[56.25,1.35]],ireland:[[51.3,-10.9],[55.65,-5.25]],britain:[[48.8,-6.6],[59.5,2.2]],world:[[-55,-165],[75,165]]};
+ const presets={home:[[49.7,-10.85],[56.25,1.35]],ireland:[[51.38,-10.72],[55.43,-5.40]],britain:[[49.92,-6.08],[58.78,1.83]],world:[[-55,-165],[75,165]]};
  function focusPreset(preset,animate=true){
   if(!map||!presets[preset]||!map.getContainer().clientWidth||!map.getContainer().clientHeight)return;
   if(map._loaded)map.stop();map.invalidateSize({pan:false,animate:false});markPreset(preset);
   const bounds=L.latLngBounds(presets[preset]);
-  const options={paddingTopLeft:[14,46],paddingBottomRight:[18,35],maxZoom:12};
+  const localIsland=preset==='ireland'||preset==='britain';
+  const mobile=map.getContainer().clientWidth<520;
+  const options=localIsland?(mobile?{paddingTopLeft:[10,43],paddingBottomRight:[10,18],maxZoom:12}:{padding:[10,10],maxZoom:12}):{paddingTopLeft:[14,46],paddingBottomRight:[18,35],maxZoom:12};
   if(animate&&!reduced.matches&&map._loaded)map.flyToBounds(bounds,{...options,duration:1.0,easeLinearity:.25});else map.fitBounds(bounds,{...options,animate:false});
  }
  regionButtons.forEach(b=>b.addEventListener('click',()=>{closeDrawer();closeLegend();focusPreset(b.dataset.region)}));
