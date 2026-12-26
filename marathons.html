@@ -665,8 +665,8 @@ function challengeMatch(e,c){if(!c)return true;if(c==='alphabet')return alphabet
 function match(e){return(!F.year||e.date.startsWith(F.year))&&(!F.type||e.types.includes(F.type))&&challengeMatch(e,F.challenge)}let shownData=[],marks=[];
 const REGION_BOUNDS={
  isles:[[49.55,-11.55],[59.7,2.4]],
- ireland:[[51.3,-10.9],[55.65,-5.25]],
- britain:[[48.8,-6.6],[59.5,2.2]],
+ ireland:[[51.38,-10.72],[55.43,-5.40]],
+ britain:[[49.92,-6.08],[58.78,1.83]],
  europe:[[34,-11.8],[61.3,35.6]],
  world:WORLD
 };
@@ -685,7 +685,8 @@ function focusRegion(name,animate=true){
  markRegion(name);
  const bounds=L.latLngBounds(REGION_BOUNDS[name]);
  const mobile=map.getContainer().clientWidth<520;
- const options={padding:mobile?[16,18]:[24,24],maxZoom:12};
+ const localIsland=name==='ireland'||name==='britain';
+ const options=localIsland?(mobile?{paddingTopLeft:[10,43],paddingBottomRight:[10,18],maxZoom:12}:{padding:[10,10],maxZoom:12}):{padding:mobile?[16,18]:[24,24],maxZoom:12};
  if(animate&&!reducedMotion.matches&&map._loaded){
   map.flyToBounds(bounds,{...options,duration:1.05,easeLinearity:.25});
  }else{
