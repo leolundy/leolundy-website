@@ -1,0 +1,228 @@
+/* Independent language control. Existing navigation flex items and spacing are unchanged. */
+.ll-translation-anchor { position: relative; }
+.ll-translation-trigger {
+  position:absolute; top:50%; transform:translateY(-50%);
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  width:58px; height:36px; box-sizing:border-box; padding:0;
+  border:1px solid #d4fff238; border-radius:999px;
+  color:#a5e5dc; background:#0b202b; font:700 11px/1.2 system-ui,sans-serif;
+  cursor:pointer; z-index:2; white-space:nowrap; visibility:hidden;
+}
+.ll-translation-trigger[data-ready] { visibility:visible; }
+.ll-translation-trigger:hover { background:#17343d; border-color:#81cfc4; }
+.ll-translation-trigger:focus-visible, .ll-translation-popover :focus-visible { outline:2px solid #9de7da; outline-offset:3px; }
+.ll-translation-trigger svg { width:17px; height:17px; flex:none; }
+.ll-translation-trigger[data-compact] { width:34px; }
+.ll-translation-trigger[data-compact] .ll-translation-code { display:none; }
+.ll-translation-trigger[data-fallback] {
+  position:fixed; left:auto !important; top:auto; bottom:14px; right:14px;
+  transform:none; z-index:99999; box-shadow:0 3px 14px #0005;
+}
+.ll-translation-popover {
+  position:fixed; z-index:2147483000; box-sizing:border-box;
+  width:min(278px,calc(100vw - 24px)); max-height:calc(100dvh - 24px);
+  overflow:auto; padding:15px; border:1px solid #41646d; border-radius:13px;
+  background:#102630; color:#e7f2f4; box-shadow:0 12px 35px #0008;
+  font:14px/1.45 system-ui,sans-serif; text-align:left;
+}
+.ll-translation-popover[hidden] { display:none!important; }
+.ll-translation-popover .ll-translation-heading { margin:0 0 10px; color:#a5e5dc; font:750 15px/1.4 system-ui,sans-serif; }
+.ll-translation-popover .gt_selector {
+  display:block; width:100%; min-height:40px; height:40px; box-sizing:border-box; margin:0; padding:0 10px;
+  color:#e7f2f4; background:#0b1c25; border:1px solid #567780;
+  border-radius:7px; font:14px/normal Arial,sans-serif; color-scheme:dark;
+}
+.ll-translation-popover .ll-translation-note { display:block; width:100%; max-width:none; margin:10px 0 0; color:#b7cbd0; font-size:12px; }
+.ll-translation-popover .ll-translation-status { display:block; width:100%; max-width:none; margin:8px 0 0; color:#ffd19b; font-size:12px; }
+.ll-translation-popover .ll-translation-status[hidden] { display:none!important; }
+.ll-translation-popover .ll-translation-browser-reset {
+  display:block; width:100%; min-height:32px; box-sizing:border-box;
+  margin:8px 0 0; padding:6px 9px; color:#a5e5dc; background:transparent;
+  border:1px solid #41646d; border-radius:7px; cursor:pointer;
+  font:650 12px/1.3 system-ui,sans-serif; text-align:center;
+}
+.ll-translation-popover .ll-translation-browser-reset:hover { background:#17343d; }
+
+/* Desktop language selector is a utility after Contact; reserve space without changing height. */
+.ll-translation-desktop { padding-right:82px !important; }
+.ll-translation-trigger[data-desktop] { left:auto !important; right:12px; }
+
+/* Translation-aware mobile layout. Original English geometry is retained.
+   Keep words/labels inside their own controls rather than letting them overlap. */
+@media(max-width:850px) {
+  html[data-ll-language]:not([data-ll-language="en"]) :is(h1,h2,h3,h4,legend,label,.section-title,.metric-label,.metric-caption,.stat span,.az-tile-title,.az-tile-status,.explore-title,.explore-kicker,.challenge-visual-title,.country-venue-head,.publication-record h3,.study-publication,.person-area,.person-affiliation,.resource-title,.marketplace-heading,.mobile-chapter-heading,.viewer-title,.pr-drawer-title) {
+    min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:normal; hyphens:auto;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(button, a[role="button"],.tile-action,.source-link,.paper-button,.contact-submit,.ll-secondary a,.ll-mobile-panel a,.mobile-menu nav a,.feature p,.publication-links a,.study-resources a,.order-link,.book-order-link) {
+    min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:normal; white-space:normal;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.ll-mobile-panel,.mobile-menu nav) {
+    min-width:0; max-width:100vw;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.ll-mobile-panel a,.mobile-menu nav a) {
+    height:auto; line-height:1.3;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.worldNavTitle,.pr-map-heading,.map-viewbar,.map-regions,.pr-map-regions,.pr-map-buttons,.feature-content,.book-display .controls,.chapter-tabs,.viewer-actions,.publication-links,.study-resources,.contact-details) {
+    min-width:0; max-width:100%;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.worldNavTitle > b,.pr-map-heading > b) {
+    white-space:normal; overflow-wrap:anywhere;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.map-region,.pr-map-btn,.map-reset,.pr-map-reset,.worldNavTitle .ll-az-jump,.pr-map-heading a,.pr-map-small) {
+    white-space:normal!important; overflow-wrap:anywhere; word-break:normal; height:auto; line-height:1.2; min-width:0; text-align:center;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.map-region,.pr-map-btn,.map-reset,.worldNavTitle .ll-az-jump,.pr-map-heading a) {
+    padding-block:6px; min-height:34px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.book-view-tabs a,.chapter-tabs button,.book-display .control,.viewer-actions button,.back-reader-heading button) {
+    white-space:normal!important; overflow-wrap:anywhere; word-break:normal; height:auto; min-width:0; max-width:100%; line-height:1.25;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.chapter-tabs,.viewer-actions,.publication-links,.drawer-tools,.pr-drawer-links) {
+    flex-wrap:wrap;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.feature,.book-feature,.research-feature,.running-feature,.parkrun-feature,.research-card,.publication-record,.person-card,.resource-card) {
+    min-width:0; max-width:100%; overflow-wrap:anywhere;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.feature h2,.feature p,.feature .tile-action,.journey-summary h1,.journey-stat span,.book-view-tabs a) {
+    overflow-wrap:anywhere; white-space:normal; min-width:0;
+  }
+}
+@media(max-width:560px) {
+  /* German and other long languages need a full-width dashboard title.
+     Actions are two balanced columns rather than squeezing the title. */
+  html[data-ll-language]:not([data-ll-language="en"]) .worldNavTitle {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch;gap:6px;padding:0;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) body .worldNavTitle > b {
+    grid-column:1/-1;font-size:14px!important;line-height:1.2!important;margin:0;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.worldNavTitle .ll-az-jump,#resetViewMobile) {
+    width:100%;min-width:0;margin:0;padding:6px 7px;font-size:11px;line-height:1.2;
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .map-viewbar .map-regions {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .map-viewbar .map-region {
+    width:100%;min-height:34px;padding:6px 6px;font-size:11px;white-space:normal;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .pr-map-heading {
+    display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .pr-map-heading > b {
+    flex:1 1 145px;font-size:14px;min-width:0;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .pr-map-heading a {
+    flex:0 1 auto;min-width:0;max-width:100%;padding:6px 8px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .pr-map-regions {
+    grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .pr-map-btn {
+    padding:6px 4px;min-height:34px;font-size:11px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .pr-map-reset {
+    flex-shrink:0;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.map-dashboard .summary .metric-label,.pr-dashboard .pr-map-summary .stat span,.stat-pb span,.stat-wava span) {
+    white-space:normal!important;overflow-wrap:anywhere;line-height:1.25;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.map-dashboard .summary > button,.pr-dashboard .pr-map-summary .stat,.azgrid .az-tile,.explore-grid .explore-card) {
+    min-width:0;max-width:100%;height:auto;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.az-tile-title,.az-tile-status,.explore-title,.explore-kicker) {
+    white-space:normal;overflow-wrap:anywhere;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .book-view-tabs {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .book-view-tabs a {
+    font-size:12px!important;min-height:40px;padding:6px 8px!important;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .book-display .control {
+    min-height:32px;padding:6px 4px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .chapter-tabs button {
+    max-width:100%;min-height:34px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .feature .tile-action {
+    align-items:center;white-space:normal;overflow-wrap:anywhere;line-height:1.25;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .journey-summary-header {
+    flex-wrap:wrap;gap:3px 8px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .journey-stat span {
+    overflow-wrap:anywhere;word-break:normal;min-width:0;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .control-strip .controls {
+    flex-wrap:wrap;
+  }
+}
+
+/* Explicit English override and restoration of browser detection use the same
+   space as the old single reset button; neither adds to navbar width. */
+.ll-translation-popover .ll-translation-quick-actions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 0;
+}
+.ll-translation-popover .ll-translation-quick-actions button {
+  display:block;width:100%;min-width:0;min-height:32px;box-sizing:border-box;
+  margin:0;padding:6px 6px;color:#a5e5dc;background:transparent;
+  border:1px solid #41646d;border-radius:7px;cursor:pointer;
+  font:650 12px/1.3 system-ui,sans-serif;text-align:center;white-space:normal;
+}
+.ll-translation-popover .ll-translation-quick-actions button:hover,
+.ll-translation-popover .ll-translation-quick-actions button[aria-pressed=true] {
+  background:#17343d;border-color:#81cfc4;
+}
+@media(max-width:850px) {
+  /* Previous/next study links must shrink within the content width. */
+  html[data-ll-language]:not([data-ll-language="en"]) .study-pagination {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .study-pagination > a {
+    min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) .study-pagination .next-study {
+    grid-column:2;
+  }
+}
+@media(max-width:850px) {
+  /* Challenge descriptions and compound-word titles must wrap inside their
+     existing card body, even when older component CSS forbids word breaking. */
+  html[data-ll-language]:not([data-ll-language="en"]) .challenge .ct {
+    min-width:0!important; max-width:100%!important;
+  }
+  html[data-ll-language]:not([data-ll-language="en"]) :is(.challenge .ct h3,.challenge .ct p) {
+    overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;
+    min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    -webkit-line-clamp:unset!important;line-clamp:unset!important;
+  }
+}
+
+/* Original identity codes are single, unbreakable tokens in every language. */
+.challenge .ci.notranslate,
+.challenge-icon.notranslate,
+.mc-icon.notranslate {
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+@media(max-width:850px) {
+  /* Preserve the original challenge-name word boundaries. Only descriptions
+     require the extra wrapping flexibility of the translated layout. */
+  html[data-ll-language]:not([data-ll-language="en"]) .challenge .ct h3.notranslate,
+  html[data-ll-language]:not([data-ll-language="en"]) .mc-name.notranslate {
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+  }
+}
+
+/* Three-character marathon icon codes fit inside the original 28px badge. */
+.mc-icon[data-ll-identity-code="true"] {
+  font-size:10px!important;
+  letter-spacing:0!important;
+}
+
+.ll-home-icon {display:inline-flex!important;align-items:center;justify-content:center;min-width:36px;}
+.ll-home-icon svg {flex:none;display:block;}

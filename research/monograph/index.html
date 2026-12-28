@@ -429,7 +429,12 @@ html.book-views-ready #main>.hero,html.book-views-ready #main>#inside{flex:1 0 a
 .hero-main .mobile-detail .pricing-note{color:#f3d9a5;background:#e5c28a12;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:10px 12px;font:650 clamp(14px,1.3vw,16px)/1.45 var(--sans);margin:10px 0 15px}
 .order-box .pricing-note{color:#735222;background:#f8f2e5;border-left:3px solid #d5aa62;padding:10px 12px;font-weight:650;margin:10px 0 15px}
 @media(max-width:660px){.hero-main .mobile-detail .pricing-note{font-size:clamp(11px,3vw,14px);padding:7px 8px;margin:8px 0 12px;border-left-width:2px}}
-</style></head>
+</style><link rel="stylesheet" href="../../assets/site-translation.css">
+<script defer src="../../assets/site-translation.js"></script>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="alternate icon" href="../../favicon.ico">
+<link rel="canonical" href="https://leolundy.com/research/monograph/">
+</head>
 <body><header class="header"><div class="wrap"><div class="nav"><a class="brand" href="../../index.html">LEO <span>LUNDY, PhD</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../index.html">Research</a><a href="#main" aria-current="page">The Book</a><a href="../../marathons.html">Marathons</a><a href="../../parkruns.html">Parkruns</a><a class="contact" href="../contact/index.html">Contact</a></nav><details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="../../index.html">Home</a><a href="../index.html">Research</a><a href="#main">The Book</a><a href="../../marathons.html">Marathons</a><a href="../../parkruns.html">Parkruns</a><a href="../contact/index.html">Contact</a></nav></details></div></div><nav class="book-view-tabs" aria-label="Book views"><a href="#main" data-book-view="overview" aria-current="page">Book cover</a><a href="#artwork" data-book-view="artwork">Explore the cover artwork</a><a href="#inside" data-book-view="inside">Peek inside</a><a href="#order" data-book-view="order" class="book-view-order">Order a copy</a></nav></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
@@ -535,6 +540,7 @@ function changeBookView(name,focus=true){
  artworkTrigger.setAttribute('aria-current',String(name==='artwork'));
  viewTabs.forEach(tab=>{if(tab.dataset.bookView===name)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current')});
  if(name==='inside')stop();
+ else if(!spinning && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) spin.click();
  if(focus){window.scrollTo({top:0,behavior:'instant'});const tab=viewTabs.find(t=>t.dataset.bookView===name);if(tab)tab.focus({preventScroll:true})}
 }
 function bookRoute(event,name){
@@ -557,6 +563,6 @@ window.addEventListener('hashchange',()=>syncBookRoute(true));
 document.documentElement.classList.add('book-views-ready');
 syncBookRoute(false);
 // Start the book rotating on arrival, respecting reduced-motion preferences.
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) spin.click();
+// Initial rotation is handled by syncBookRoute via changeBookView.
 
 </script></body></html>
