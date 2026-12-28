@@ -556,5 +556,7 @@ window.addEventListener('popstate',()=>syncBookRoute(true));
 window.addEventListener('hashchange',()=>syncBookRoute(true));
 document.documentElement.classList.add('book-views-ready');
 syncBookRoute(false);
+// Start the book rotating on arrival, respecting reduced-motion preferences.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) spin.click();
 
 </script></body></html>
