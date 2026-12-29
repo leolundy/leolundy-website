@@ -1,0 +1,163 @@
+
+.explorer-country-total{color:#f1ce7b;font-size:15px}
+
+.explorer-country-icon{background:transparent!important;border:0!important}.explorer-country-dot{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#dfb767;color:#17272c;font:bold 13px system-ui;border:2px solid #fff2ca;box-shadow:0 2px 6px #0007}
+.explorer-map-unavailable{height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:#e5edf1;background:#233947}
+html.explorer-embedded,html.explorer-embedded body{background:transparent!important;min-height:0!important;overflow-x:hidden}
+html.explorer-embedded .ll-header,html.explorer-embedded .ll-skip,html.explorer-embedded .worldNav,html.explorer-embedded .pr-map-heading{display:none!important}
+html.explorer-embedded .page,html.explorer-embedded main.wrap{margin:0 auto!important;width:100%!important;max-width:100%!important;padding:0 0 8px!important;overflow-x:clip}
+html.explorer-embedded .map-dashboard .mapwrap,html.explorer-embedded .pr-map-frame{height:clamp(340px,52vw,600px)!important}
+html.explorer-embedded .map-dashboard,html.explorer-embedded .pr-dashboard{margin-top:0!important}
+
+html.explorer-embedded[data-explorer-view=challenges] .map-dashboard,html.explorer-embedded[data-explorer-view=challenges] .pr-dashboard{display:block!important}
+html.explorer-embedded[data-explorer-view=challenges] .map-summary,html.explorer-embedded[data-explorer-view=challenges] .pr-map-summary{margin:0 0 12px!important;width:100%!important}
+@media(max-width:600px){html.explorer-embedded .map-dashboard .mapwrap,html.explorer-embedded .pr-map-frame{height:clamp(315px,104vw,450px)!important}}
+html.explorer-embedded,html.explorer-embedded body{background:#07111e!important;color-scheme:dark}
+
+
+/* v11: map, globe and country/county layers share the same viewport dimensions.
+   Map summaries are now compact in-map overlays rather than a second sidebar. */
+html.explorer-embedded{--map-height:clamp(360px,52vw,600px)}
+html.explorer-embedded .map-dashboard,html.explorer-embedded .pr-dashboard{display:block!important;position:relative;margin:0!important;min-width:0}
+html.explorer-embedded .map-dashboard>.mapcard,html.explorer-embedded .pr-map-card{display:block;position:relative;border:0!important;border-radius:11px;overflow:hidden;box-shadow:none}
+html.explorer-embedded .map-dashboard .mapwrap,html.explorer-embedded .pr-map-frame{height:var(--map-height)!important;min-height:0!important;width:100%!important;margin:0!important;position:relative}
+html.explorer-embedded .map-dashboard .map-viewbar,html.explorer-embedded .pr-map-buttons{position:absolute!important;z-index:650;top:10px!important;left:10px!important;right:10px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:5px!important;padding:0!important;background:none!important;border:0!important;pointer-events:none}
+html.explorer-embedded .map-viewbar .map-regions,html.explorer-embedded .pr-map-regions{display:flex!important;flex-wrap:wrap;flex:0 1 auto!important;gap:5px!important;width:auto!important;min-width:0;pointer-events:none}
+html.explorer-embedded .map-viewbar .map-region,html.explorer-embedded .map-viewbar .map-reset,html.explorer-embedded .pr-map-btn,html.explorer-embedded .pr-map-reset{display:inline-flex!important;align-items:center;justify-content:center;min-height:35px;font:700 12px/1.2 system-ui,sans-serif;padding:7px 10px;width:auto;flex:0 0 auto;pointer-events:auto;background:#102537f5;box-shadow:0 2px 6px #0003}
+html.explorer-embedded .map-viewbar .map-region.active,html.explorer-embedded .pr-map-btn[aria-pressed=true]{background:#15504b}
+html.explorer-embedded .map-reset:hover,html.explorer-embedded .pr-map-reset:hover{background:#205250}
+html.explorer-embedded .map-dashboard .map-summary,html.explorer-embedded .pr-dashboard .pr-map-summary{position:absolute!important;top:58px!important;left:10px!important;right:auto!important;z-index:640;width:139px!important;max-width:calc(100% - 24px);margin:0!important;padding:0!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto!important;gap:6px!important;background:none!important;border:0!important;box-shadow:none!important;align-content:start;pointer-events:none}
+html.explorer-embedded .pr-dashboard .pr-map-summary .stats{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto!important;gap:6px!important;width:100%;margin:0!important;pointer-events:none}
+html.explorer-embedded .map-dashboard .map-summary>.box,html.explorer-embedded .pr-dashboard .pr-map-summary .stat{min-width:0!important;min-height:65px!important;height:auto!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px!important;padding:8px 10px!important;border-radius:9px!important;border:1px solid #70939ca6;background:#0e2634ed!important;box-shadow:0 2px 6px #0003;grid-column:auto!important;grid-row:auto!important;pointer-events:auto}
+html.explorer-embedded .map-dashboard .map-summary>.box b,html.explorer-embedded .pr-dashboard .pr-map-summary .stat b{font:800 30px/1 system-ui,sans-serif!important;color:#79e8cf!important;letter-spacing:-.03em!important;display:block;margin:0!important;padding:0!important;white-space:nowrap}
+html.explorer-embedded .map-dashboard .map-summary>.box .metric-label,html.explorer-embedded .map-dashboard .map-summary>.box .metric-caption,html.explorer-embedded .pr-dashboard .pr-map-summary .stat span{font:650 11px/1.2 system-ui,sans-serif!important;letter-spacing:0!important;color:#d4e5e9!important;text-transform:none!important;margin:0!important;overflow-wrap:anywhere}
+html.explorer-embedded .map-dashboard .map-summary>.summary-total .metric-label{order:1}
+html.explorer-embedded .map-dashboard .map-summary>.summary-total .metric-caption{display:none!important}
+html.explorer-embedded .map-dashboard .map-summary>.summary-county b{font-size:27px!important}
+html.explorer-embedded .map-dashboard .map-summary .summary-county .metric-denom{font-size:14px!important}
+html.explorer-embedded .map-dashboard .map-summary .summary-county .county-track{display:block;width:100%;height:4px;margin:2px 0}
+html.explorer-embedded .map-dashboard .map-summary .summary-county .metric-caption{display:block!important;font-size:10px!important}
+html.explorer-embedded .map-dashboard .map-summary .summary-county{gap:4px!important}
+html.explorer-embedded:not([data-explorer-view=challenges]) .pr-map-summary .stat-wava,
+html.explorer-embedded:not([data-explorer-view=challenges]) .pr-map-summary .stat-pb,
+html.explorer-embedded:not([data-explorer-view=challenges]) .pr-map-summary .stat-year{display:none!important}
+/* Keep performance statistics accessible in Challenges, where the full summary is useful. */
+html.explorer-embedded[data-explorer-view=challenges] .map-dashboard .map-summary,html.explorer-embedded[data-explorer-view=challenges] .pr-dashboard .pr-map-summary{position:static!important;width:100%!important;max-width:none;grid-template-columns:repeat(auto-fit,minmax(112px,1fr))!important;margin:0 0 12px!important}
+html.explorer-embedded[data-explorer-view=challenges] .pr-dashboard .pr-map-summary .stats{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))!important}
+html.explorer-embedded[data-explorer-view=challenges] .pr-map-summary .stat b{font-size:23px!important}
+
+
+
+html.explorer-embedded[data-explorer-view=countries]:not([data-explorer-country-detail=events]) .map-legend-control,html.explorer-embedded[data-explorer-view=countries]:not([data-explorer-country-detail=events]) .pr-map-aux{display:none!important}
+.explorer-country-dot{box-sizing:border-box;background:#e4b85d;color:#17272c;font:800 11px/1 system-ui,sans-serif;border:1.5px solid #fff4d2;box-shadow:0 1px 3px #0005}
+.explorer-country-icon:hover .explorer-country-dot,.explorer-country-icon:focus .explorer-country-dot{border-color:white;box-shadow:0 0 0 3px #fff9,0 1px 5px #0006}
+@media(max-width:600px){
+ html.explorer-embedded{--map-height:clamp(360px,100vw,450px)}
+ html.explorer-embedded .map-dashboard .map-viewbar,html.explorer-embedded .pr-map-buttons{top:6px!important;left:6px!important;right:6px!important;gap:3px!important}
+ html.explorer-embedded .map-viewbar .map-regions,html.explorer-embedded .pr-map-regions{gap:3px!important;flex-wrap:nowrap}
+ html.explorer-embedded .map-viewbar .map-region,html.explorer-embedded .pr-map-btn{font-size:10px!important;min-height:29px!important;padding:5px 5px!important;border-radius:6px}
+ html.explorer-embedded .map-viewbar .map-reset,html.explorer-embedded .pr-map-reset{font-size:0!important;min-height:29px!important;height:29px!important;padding:4px 6px!important;width:28px!important;border-radius:6px}
+ html.explorer-embedded .map-viewbar .map-reset::before{content:'↺';font-size:16px;line-height:1}
+ html.explorer-embedded .pr-map-reset .pr-reset-label{display:none!important}
+
+
+ html.explorer-embedded .map-dashboard .map-summary,html.explorer-embedded .pr-dashboard .pr-map-summary{top:auto!important;bottom:57px!important;left:6px!important;width:auto!important;max-width:calc(100% - 57px);display:flex!important;flex-direction:row;align-items:stretch;gap:4px!important}
+ html.explorer-embedded .pr-dashboard .pr-map-summary .stats{display:flex!important;flex-direction:row;align-items:stretch;gap:4px!important}
+ html.explorer-embedded .map-dashboard .map-summary>.box,html.explorer-embedded .pr-dashboard .pr-map-summary .stat{min-height:43px!important;width:auto!important;max-width:108px;padding:5px 7px!important;gap:2px!important}
+ html.explorer-embedded .map-dashboard .map-summary>.box b,html.explorer-embedded .pr-dashboard .pr-map-summary .stat b{font-size:23px!important}
+ html.explorer-embedded .map-dashboard .map-summary .summary-county b{font-size:21px!important}
+ html.explorer-embedded .map-dashboard .map-summary>.box .metric-label,html.explorer-embedded .map-dashboard .map-summary>.box .metric-caption,html.explorer-embedded .pr-dashboard .pr-map-summary .stat span{font-size:9px!important;line-height:1.15!important}
+ html.explorer-embedded .map-dashboard .map-summary .summary-county .metric-denom{font-size:12px!important}
+ html.explorer-embedded .map-dashboard .map-summary .summary-county .county-track{display:none!important}
+ html.explorer-embedded .map-summary .metric-reset-symbol,html.explorer-embedded .map-summary .county-arrow,html.explorer-embedded .pr-map-summary .stat-detail::after{display:none!important}
+ html.explorer-embedded[data-explorer-view=challenges] .map-dashboard .map-summary,html.explorer-embedded[data-explorer-view=challenges] .pr-dashboard .pr-map-summary{display:grid!important;max-width:none}
+ html.explorer-embedded[data-explorer-view=challenges] .pr-dashboard .pr-map-summary .stats{display:grid!important}
+ html.explorer-embedded[data-explorer-view=challenges] .map-dashboard .map-summary>.box,html.explorer-embedded[data-explorer-view=challenges] .pr-dashboard .pr-map-summary .stat{max-width:none}
+}
+@media(max-width:350px){html.explorer-embedded .map-viewbar .map-region,html.explorer-embedded .pr-map-btn{font-size:9px!important;padding:5px 4px!important}}
+/* Country selection is optional, tucked at the lower edge instead of a top bar. */
+
+@media(max-width:600px){}
+html.explorer-embedded #map,html.explorer-embedded #pr-map{background:#c9e0e3!important}
+@media(max-width:600px){
+ html.explorer-embedded #resetView{display:inline-flex!important;flex:0 0 28px!important;align-items:center;justify-content:center}
+}
+@media(max-width:350px){
+
+ html.explorer-embedded .map-legend-control,html.explorer-embedded .pr-map-aux{bottom:35px}
+ html.explorer-embedded:not([data-explorer-view=challenges]) .map-dashboard .map-summary,html.explorer-embedded:not([data-explorer-view=challenges]) .pr-dashboard .pr-map-summary{bottom:68px!important}
+}
+
+/* Map views contain the map and its context; the Challenges tab contains the achievements. */
+html.explorer-embedded:not([data-explorer-view=challenges]) #marathonAZ,
+html.explorer-embedded:not([data-explorer-view=challenges]) main.wrap>.latest-result,
+html.explorer-embedded:not([data-explorer-view=challenges]) main.wrap>.countries,
+html.explorer-embedded:not([data-explorer-view=challenges]) main.wrap>#parkrunExplore,
+html.explorer-embedded:not([data-explorer-view=challenges]) main.wrap>.parkrun-history-link,
+html.explorer-embedded:not([data-explorer-view=challenges]) main.wrap>.alpha,
+html.explorer-embedded:not([data-explorer-view=challenges]) main.wrap>.section-title,
+html.explorer-embedded:not([data-explorer-view=challenges]) main.wrap>.challenge-grid{display:none!important}
+html.explorer-embedded[data-explorer-view=challenges] .map-dashboard .mapcard,
+html.explorer-embedded[data-explorer-view=challenges] .pr-dashboard .pr-map-card{display:none!important}
+html.explorer-embedded[data-explorer-view=countries] .map-dashboard .map-summary,
+html.explorer-embedded[data-explorer-view=countries] .pr-dashboard .pr-map-summary{bottom:auto}
+@media(max-width:600px){
+ html.explorer-embedded[data-explorer-view=countries]:not([data-explorer-country-detail=events]) .map-dashboard .map-summary,
+ html.explorer-embedded[data-explorer-view=countries]:not([data-explorer-country-detail=events]) .pr-dashboard .pr-map-summary{bottom:29px!important}
+}
+@media(max-width:350px){
+ html.explorer-embedded[data-explorer-view=countries]:not([data-explorer-country-detail=events]) .map-dashboard .map-summary,
+ html.explorer-embedded[data-explorer-view=countries]:not([data-explorer-country-detail=events]) .pr-dashboard .pr-map-summary{bottom:38px!important}
+}
+
+/* Keep individual regional clusters readable on narrow displays. */
+@media(max-width:519px){html.explorer-embedded .marker-cluster div{width:26px;height:26px;margin:4px}html.explorer-embedded .marker-cluster span{line-height:26px}}
+
+
+/* One interaction convention: statistics open local details, without changing the map. */
+.explorer-stat-action{position:relative;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.explorer-stat-action::after{content:'↗';position:absolute;right:9px;top:7px;font:700 12px/1 system-ui,sans-serif;color:#81dfcf;opacity:.85}
+.explorer-stat-action:focus-visible{outline:2px solid #9deee0;outline-offset:2px}
+html.explorer-embedded .explorer-stat-action:hover{border-color:#9deee0!important}
+html.explorer-embedded .pr-challenge-directory{position:fixed!important;z-index:1800;top:calc(var(--explorer-visible-top,0px) + 10px)!important;bottom:auto!important;right:12px!important;max-height:calc(var(--explorer-visible-height,100vh) - 24px)!important;width:min(410px,calc(100% - 24px))!important}
+.explorer-summary-dialog{position:fixed;inset:calc(var(--explorer-visible-top,0px) + 12px) 0 auto;margin:0 auto;width:min(560px,calc(100% - 20px));max-height:calc(var(--explorer-visible-height,100vh) - 24px);overflow:auto;overscroll-behavior:contain;border:1px solid #42667d;border-radius:16px;background:#0c2132;color:#edf6fd;padding:17px 19px;box-shadow:0 12px 32px #0006;font:14px/1.35 system-ui,sans-serif;box-sizing:border-box}
+.explorer-summary-dialog::backdrop{background:#06152370}
+.explorer-summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.explorer-summary-head h2{margin:0;font:800 21px/1.2 system-ui,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+.explorer-summary-close{flex:none;width:32px;height:32px;border:1px solid #42667d;border-radius:50%;background:#213b4d;color:#eef6fa;font:25px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.explorer-summary-sub{margin:4px 0;color:#9ad5cb}
+.explorer-summary-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.explorer-summary-metrics>div{border:1px solid #25465b;border-radius:10px;background:#142b3c;padding:12px 9px;min-width:0}
+.explorer-summary-metrics span{display:block;color:#abc6d4;font-size:10px;line-height:1.2;margin-bottom:6px}
+.explorer-summary-metrics strong{display:block;font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.explorer-summary-flag{width:24px!important;height:16px!important;object-fit:cover;display:inline-block;vertical-align:middle;margin:0 6px 0 0!important;border-radius:2px}
+.explorer-summary-list{list-style:none;padding:0;margin:10px 0 0}
+.explorer-summary-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #29485a}
+.explorer-summary-list li:last-child{border-bottom:0}
+.explorer-summary-list strong{color:#86e5ce;white-space:nowrap}
+#countyLegend .marathon-inline-flag{width:18px;height:12px;margin:0 4px;vertical-align:middle}
+#marathonAZ .mc-launch .mc-launch-status strong{font:800 clamp(21px,3vw,32px)/1 system-ui,sans-serif;letter-spacing:-.04em;color:#ffdc91;margin-right:3px}
+@media(max-width:600px){.explorer-stat-action::after{display:none}.explorer-summary-dialog{padding:12px}.explorer-summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.explorer-summary-metrics>div:first-child{grid-column:1/-1}.explorer-summary-head h2{font-size:19px}}
+
+/* Compact map shortcuts are always available, regardless of the current zoom layer. */
+html.explorer-embedded:not([data-explorer-view=challenges]) .summary-county{order:3}
+html.explorer-embedded:not([data-explorer-view=challenges]) .explorer-country-stat{order:2}
+html.explorer-embedded[data-explorer-view=counties] .summary-county{border-color:#86e5ce!important;background:#15504b!important}
+@media(max-width:600px){
+ html.explorer-embedded:not([data-explorer-view=challenges]) .map-dashboard .map-summary,html.explorer-embedded:not([data-explorer-view=challenges]) .pr-dashboard .pr-map-summary{max-width:calc(100% - 48px)!important;width:min(280px,calc(100% - 48px))!important}
+ html.explorer-embedded:not([data-explorer-view=challenges]) .map-dashboard .map-summary>.box,html.explorer-embedded:not([data-explorer-view=challenges]) .pr-dashboard .pr-map-summary .stat{flex:1 1 0;min-width:0!important;max-width:none!important;padding:5px 5px!important}
+ html.explorer-embedded:not([data-explorer-view=challenges]) .map-dashboard .map-summary>.box b,html.explorer-embedded:not([data-explorer-view=challenges]) .pr-dashboard .pr-map-summary .stat b{font-size:21px!important}
+ html.explorer-embedded:not([data-explorer-view=challenges]) .map-dashboard .map-summary .summary-county .metric-denom{font-size:11px!important}
+}
+
+@media(min-width:601px){.explorer-stat-action::after{content:'';width:7px;height:7px;top:10px;right:10px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;box-sizing:border-box}.explorer-stat-action::before{content:'';position:absolute;top:13px;right:9px;width:10px;height:1.6px;background:#81dfcf;transform:rotate(-45deg)}}
+
+/* One explicit return to the globe, in the map rather than in the main menu. */
+html.explorer-embedded .explorer-globe-return{display:inline-flex!important;gap:6px;align-items:center;justify-content:center}
+.explorer-globe-symbol{position:relative;display:inline-block;width:16px;height:16px;flex:none;border:1.4px solid currentColor;border-radius:50%;box-sizing:border-box}
+.explorer-globe-symbol::before{content:'';position:absolute;inset:-1.4px 3.5px;border:1px solid currentColor;border-radius:50%}
+.explorer-globe-symbol::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor}
+@media(max-width:600px){
+ html.explorer-embedded .map-viewbar .explorer-globe-return::before{content:none!important}
+ html.explorer-embedded .explorer-globe-return .explorer-globe-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

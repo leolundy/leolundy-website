@@ -226,3 +226,9 @@
 
 .ll-home-icon {display:inline-flex!important;align-items:center;justify-content:center;min-width:36px;}
 .ll-home-icon svg {flex:none;display:block;}
+
+.ll-page-back{display:inline-flex;align-items:center;gap:5px;border:1px solid currentColor;border-radius:6px;padding:6px 10px;font:650 13px/1.2 system-ui,sans-serif;color:inherit;text-decoration:none;min-height:32px;opacity:.86;margin:0 0 10px;background:transparent}
+.ll-page-back:hover,.ll-page-back:focus-visible{opacity:1;background:#8bc9c518}
+.ll-page-back-row{padding-top:10px;padding-bottom:0}
+html.book-views-ready:not([data-book-view=overview]) #main>.ll-page-back-row{display:none!important}
+@media(max-width:600px){.ll-page-back{font-size:12px;min-height:30px;padding:5px 8px;margin-bottom:5px}.ll-page-back-row{padding-top:7px}}

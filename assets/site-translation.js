@@ -30,8 +30,10 @@
   function readStorage(key) {
     try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; }
   }
+  const embeddedExplorer = window.parent !== window && new URLSearchParams(location.search).get('explorer')==='1';
   function savePreference(mode, lang) {
-    try { localStorage.setItem(preferenceKey, JSON.stringify({mode, lang})); } catch (_) {}
+    if(!embeddedExplorer) try { localStorage.setItem(preferenceKey, JSON.stringify({mode, lang})); } catch (_) {}
+    window.dispatchEvent(new CustomEvent('ll:language',{detail:{lang}}));
   }
   let preference = readStorage(preferenceKey);
   const oldProviderPreference = readStorage(providerKey);
@@ -46,6 +48,8 @@
   }
   let preferenceMode = preference && preference.mode === 'manual' && supported(preference.lang) ? 'manual' : 'auto';
   let desiredLanguage = preferenceMode === 'manual' ? preference.lang : browserLanguage();
+  const initialExplorerLang=new URLSearchParams(location.search).get('lang');
+  if(embeddedExplorer && supported(initialExplorerLang))desiredLanguage=initialExplorerLang;
   savePreference(preferenceMode, desiredLanguage);
 
   // The globe's own JavaScript rewrites this text when its rotation state changes.
@@ -239,20 +243,25 @@
     ja:['ホーム','研究','書籍','マラソン','Parkruns','お問い合わせ','研究概要'],
     ko:['홈','연구','도서','마라톤','Parkruns','문의','연구 개요']
   };
+  const hubLabels={"en": "Research Hub", "ga": "Mol Taighde", "fr": "Pôle de recherche", "de": "Forschungsportal", "es": "Centro de investigación", "pt": "Centro de investigação", "it": "Hub di ricerca", "nl": "Onderzoeksportaal", "pl": "Centrum badawcze", "da": "Forskningsportal", "sv": "Forskningsportal", "no": "Forskningsportal", "fi": "Tutkimusportaali", "zh-CN": "研究中心", "zh-TW": "研究中心", "ja": "研究ハブ", "ko": "연구 허브"};
+  const journeyLabels={"en": "My running journey", "ga": "Mo thuras reatha", "fr": "Mon parcours de coureur", "de": "Meine Laufgeschichte", "es": "Mi trayectoria como corredor", "pt": "O meu percurso na corrida", "it": "Il mio percorso di corsa", "nl": "Mijn hardloopverhaal", "pl": "Moja biegowa historia", "da": "Min løberejse", "sv": "Min löparresa", "no": "Min løpereise", "fi": "Juoksumatkani", "zh-CN": "我的跑步历程", "zh-TW": "我的跑步歷程", "ja": "私のランニングの歩み", "ko": "나의 러닝 여정"};
+  const backLabels={en:'Back',ga:'Siar',fr:'Retour',de:'Zurück',es:'Volver',pt:'Voltar',it:'Indietro',nl:'Terug',pl:'Wstecz',da:'Tilbage',sv:'Tillbaka',no:'Tilbake',fi:'Takaisin','zh-CN':'返回','zh-TW':'返回',ja:'戻る',ko:'뒤로'};
   const navKeys=navigationLabels.en;
-  const navItems=[...document.querySelectorAll('nav a')].map(el=>({el,key:navKeys.indexOf(el.textContent.trim()),home:el.textContent.trim()==='Home' && !!el.closest('.ll-primary,.ll-mobile-panel')})).filter(x=>x.key>=0);
+  const navItems=[...document.querySelectorAll('nav a')].map(el=>{const home=el.classList.contains('ll-home-icon')||el.textContent.trim()==='Home';const hub=el.textContent.trim()==='Research Hub';return {el,key:home?0:hub?1:navKeys.indexOf(el.textContent.trim()),home,hub}}).filter(x=>x.key>=0);
   function localizeNavigation(lang) {
     const labels=navigationLabels[lang]||navigationLabels.en;
-    for(const {el,key,home} of navItems){
+    document.querySelectorAll('[data-ll-back-home]').forEach(el=>{keepText(el);const label=backLabels[lang]||backLabels.en;el.querySelector('[data-ll-back-label]').textContent=label;el.title=labels[0];el.setAttribute('aria-label',label+' — '+labels[0]);});
+    for(const {el,key,home,hub} of navItems){
       keepText(el);
       if(home){
         if(!el.classList.contains('ll-home-icon')){
           el.classList.add('ll-home-icon');
           el.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>';
         }
-        el.setAttribute('aria-label',labels[key]);el.title=labels[key];
-      } else if(el.textContent!==labels[key]) el.textContent=labels[key];
+        el.setAttribute('aria-label',labels[key]+' — '+(journeyLabels[lang]||journeyLabels.en));el.title=journeyLabels[lang]||journeyLabels.en;
+      } else {const label=hub?(hubLabels[lang]||hubLabels.en):labels[key];if(el.textContent!==label)el.textContent=label;}
     }
+    document.querySelectorAll('[data-ll-hub-title],[data-ll-book-title]').forEach(el=>{keepText(el);el.textContent=el.hasAttribute('data-ll-hub-title')?(hubLabels[lang]||hubLabels.en):labels[2];});
   }
   function localizeInterface(lang) {
     localizeNavigation(lang);
@@ -266,7 +275,7 @@
     setText(mobile.querySelector('summary'), labels[0]);
     setText(document.querySelector('.worldNavTitle > b'),labels[1]);
     setText(document.querySelector('.worldNavTitle > .ll-az-jump'),labels[2]+' ↓');
-    for (const el of document.querySelectorAll('#resetView, #resetViewMobile')) {
+    for (const el of document.querySelectorAll('#resetView:not(.explorer-globe-return), #resetViewMobile')) {
       setText(el,'↺ '+labels[3]);
       el.setAttribute('aria-label',lang==='en'?'Reset to normal marathon map':labels[3]);
     }
@@ -275,10 +284,10 @@
       const field=regions[el.dataset.region];
       if (field !== undefined) setText(el,labels[field]);
     }
-    setText(document.querySelector('.pr-map-heading > b'),labels[8]);
+    setText(document.querySelector('.pr-heading-label')||document.querySelector('.pr-map-heading > b'),labels[8]);
     setText(document.querySelector('#prChallengesJump'),labels[9]+' ↓');
     const prReset = document.querySelector('#pr-map-reset');
-    if (prReset) {
+    if (prReset&&!prReset.classList.contains('explorer-globe-return')) {
       setText(prReset.querySelector('.pr-reset-label'),labels[3]);
       prReset.setAttribute('translate','no');
       prReset.classList.add('notranslate');
@@ -520,6 +529,7 @@
     button.title = 'Translate website (' + displayLanguage.toUpperCase() + ')';
     localizeRotation();
     localizeInterface(displayLanguage);
+    window.dispatchEvent(new CustomEvent('ll:language',{detail:{lang:displayLanguage}}));
   }
   // Browser detection is performed before loading the provider, so English visits
   // don't contact GTranslate unless the language selector is opened.
@@ -654,6 +664,15 @@
     });
     document.head.appendChild(script);
   }
+  if(embeddedExplorer) window.addEventListener('message', e=>{
+    if(e.source!==window.parent||e.data?.type!=='ll-explorer-language'||!supported(e.data.lang))return;
+    if(desiredLanguage===e.data.lang)return;
+    desiredLanguage=e.data.lang; preferenceMode='manual'; updateQuickActions();
+    const select=pop.querySelector('select');
+    if(select)applyLanguage(select,desiredLanguage);
+    else if(desiredLanguage!=='en')loadWidget();
+    else languageLabel('en');
+  });
   // Show the original English while a new translation is loading.
   if (desiredLanguage !== 'en') loadWidget();
 })();

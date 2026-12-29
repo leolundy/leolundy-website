@@ -1,0 +1,274 @@
+/* One visual explorer, with the original homepage artwork and dashboard views. */
+main#main{max-width:1520px;width:calc(100% - 44px);margin:0 auto;padding:0!important;display:flex;flex-direction:column;gap:12px}
+#explorer-shell{order:1;min-width:0;margin:0 auto;width:100%;max-width:1420px}
+.explorer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0 8px;padding:8px 10px;border:1px solid #5b807d45;border-radius:12px;background:#102633b0}
+.explorer-group{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0}
+.explorer-group button{border:1px solid transparent;background:transparent;color:#bccecf;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer;padding:9px 13px;border-radius:7px;min-height:40px;white-space:nowrap;transition:background .2s,color .2s}
+.explorer-group button:hover{background:#ffffff12;color:white}
+.explorer-group button[aria-pressed=true]{color:#eafaf4;background:#245854;border-color:#76c2ad60}
+.explorer-group button:focus-visible{outline:2px solid #efcd87;outline-offset:2px}
+.explorer-activity button{font-weight:750;font-size:15px}
+.explorer-views{border-left:1px solid #96c9be28;padding-left:9px}
+.explorer-group button[hidden]{display:none!important}
+#explorer-visual{position:relative;min-width:0}
+#globe-panel{position:relative;transition:opacity .55s ease,transform .55s ease;z-index:2;min-width:0}
+#globe-panel .hero{padding-top:0;padding-bottom:0}
+#globe-panel .stage{max-width:1420px}
+#globe-panel .globe{height:clamp(280px,calc(100dvh - 350px),720px)}
+#explorer-host{position:relative;min-height:0;min-width:0;overflow:clip;opacity:1;transition:opacity .45s}
+#explorer-host[hidden],#globe-panel[hidden]{display:none!important}
+#explorer-host iframe{display:block;width:100%;border:0;background:#07111e;border-radius:10px;min-width:0}
+#explorer-host iframe[hidden]{display:none!important}
+#explorer-visual.switching #globe-panel{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;pointer-events:none;transform:scale(1.025)}
+#explorer-visual.switching #explorer-host{opacity:1}
+#explorer-loading{min-height:240px;padding:36px 16px;background:#10232d;border-radius:10px;color:#c9d8d8;display:grid;place-items:center}
+#explorer-loading[hidden]{display:none!important}
+#explorer-description{margin:0;color:#a8b7be;font:500 13px system-ui;text-align:center;padding:5px 0 0}
+#main .features{order:2;width:100%;max-width:1420px;margin:0 auto 6px}
+#main.explorer-open .features{order:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+#main.explorer-open .features .running-feature,#main.explorer-open .features .parkrun-feature{display:none}
+#main.explorer-open .feature{min-height:78px;padding:10px 17px}
+#main.explorer-open .feature h2{font-size:clamp(18px,2vw,24px);margin:0 0 3px}
+#main.explorer-open .feature p{font-size:12px;margin:0 0 4px}
+#main.explorer-open .book-feature img{width:37px}
+#main.explorer-open .feature .tile-action{font-size:11px;padding:3px 6px;margin-top:4px}
+#main.explorer-open .explorer-toolbar{margin-top:0}
+#main .home-footer{margin:12px auto}
+#explorer-host .explorer-fallback{margin:10px 0;padding:16px;border:1px solid #647c87;border-radius:8px;color:#e4e9ec}
+#explorer-host .explorer-fallback a{color:#f4d18c}
+@media(min-width:1100px){#globe-panel .control-strip{right:12px;top:clamp(35px,8vh,90px)}}
+@media(max-width:900px){main#main{width:calc(100% - 28px);gap:10px}.explorer-toolbar{justify-content:center;gap:6px;padding:7px}.explorer-views{border-left:0;padding-left:0;justify-content:center}.explorer-activity{width:100%;justify-content:center}#globe-panel .globe{height:clamp(300px,56vw,500px)}}
+@media(max-width:600px){main#main{width:calc(100% - 18px);gap:8px}.explorer-toolbar{margin-top:8px;border-radius:9px;padding:6px 3px}.explorer-group{gap:2px}.explorer-group button{padding:9px 8px;font-size:12px;white-space:normal;min-height:37px;overflow-wrap:anywhere;flex:0 1 auto}.explorer-activity button{min-width:105px;font-size:14px}.explorer-views{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}.explorer-views button{padding:7px 3px;font-size:12px}#globe-panel .globe{height:clamp(300px,88vw,430px)}#main.explorer-open .features{gap:6px}#main.explorer-open .feature{padding:9px 8px;min-height:92px}#main.explorer-open .book-feature{grid-template-columns:29px minmax(0,1fr);column-gap:5px}#main.explorer-open .book-feature img{width:29px}#main.explorer-open .feature h2{font-size:17px}#main.explorer-open .feature p{font-size:11px}#main.explorer-open .feature .tile-action{font-size:10px}.explorer-toolbar{scroll-margin-top:82px}}
+@media(prefers-reduced-motion:reduce){#globe-panel,#explorer-host,.explorer-group button{transition:none!important}}
+/* The previous homepage filled a fixed viewport; the integrated explorer has
+   an ordinary document flow so the cards cannot overlap the globe. */
+body{height:auto!important;min-height:100dvh}
+#main{flex:1 0 auto!important;min-height:auto!important}
+#globe-panel .hero{height:auto!important;display:block!important}
+#globe-panel .stage{display:block!important;flex:none!important;min-height:auto!important;width:100%!important;max-width:1420px!important;position:relative}
+#globe-panel .legend{min-height:17px}
+#explorer-shell{scroll-margin-top:100px}
+@media(max-width:600px){.explorer-views{display:flex;flex-wrap:wrap;justify-content:center}.explorer-views button{white-space:nowrap;overflow-wrap:normal;flex:1 1 auto;padding:7px 5px}}
+
+/* v11: one stable map workspace and a permanent research/book tile rail. */
+main#main,main#main.explorer-open{display:grid!important;grid-template-columns:244px minmax(0,1fr);grid-template-areas:"toolbar toolbar" "tiles explorer";gap:10px 12px;max-width:1420px!important;width:calc(100% - 44px)!important;margin:0 auto!important;align-items:start}
+#main>.explorer-toolbar{grid-area:toolbar;margin:12px 0 0;min-width:0}
+#main>#explorer-shell{grid-area:explorer;container-type:inline-size;max-width:none;min-width:0}
+#main>.features,#main.explorer-open>.features{grid-area:tiles;display:flex;flex-direction:column;align-self:start;gap:12px;max-width:none;width:100%;margin:0!important}
+#main>.features .feature,#main.explorer-open>.features .feature{min-width:0;width:100%;min-height:0;padding:17px 15px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#main>.features .feature h2{font-size:clamp(22px,2.1vw,28px);margin:0 0 7px;line-height:1.13}
+#main>.features .feature p{font-size:13px;line-height:1.45;margin:0 0 7px}
+#main>.features .feature .tile-action{font-size:12px;margin:6px 0 0;padding:5px 8px;align-self:start}
+#main>.features .feature .feature-content{min-width:0}
+#main>.features .book-feature img{width:100%;max-width:108px;max-height:160px;object-fit:contain;align-self:center;box-shadow:0 5px 12px #19232240;margin:4px 0 0}
+#main>.features .book-feature{padding:18px 15px}
+#explorer-shell{--map-height:clamp(360px,52cqw,600px)}
+#globe-panel .globe{height:var(--map-height)!important;min-height:0!important;width:100%;border-radius:11px}
+#globe-panel .hero,#globe-panel .stage{margin:0!important;padding:0!important}
+#globe-panel .control-strip{position:absolute!important;z-index:5;top:10px!important;right:10px!important;left:10px!important;width:auto!important;display:flex!important;justify-content:space-between;margin:0!important;pointer-events:none}
+#globe-panel .control-strip .controls{display:flex!important;flex-direction:row!important;justify-content:flex-start;align-items:center;gap:5px;flex-wrap:wrap;margin:0!important;width:100%}
+#globe-panel .control-strip .controls button{display:inline-flex!important;width:auto!important;pointer-events:auto;font:700 12px/1.2 system-ui,sans-serif;min-height:35px;padding:8px 11px;white-space:nowrap;box-shadow:0 2px 6px #0003}
+#globe-panel #rotation{margin-left:auto}
+#globe-panel .viewlabel{top:54px!important;left:auto!important;right:10px!important}
+#globe-panel .journey-summary{position:absolute!important;z-index:4;left:10px!important;top:60px!important;width:139px!important;display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;pointer-events:none}
+#globe-panel .journey-summary-header{display:flex;flex-direction:column;gap:0;align-items:flex-start;padding:0 3px;text-shadow:0 1px 5px #000}
+#globe-panel .journey-summary h1{font-size:13px;margin:0;line-height:1.2}
+#globe-panel .journey-stat{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center;gap:3px!important;min-height:65px!important;padding:8px 10px!important;border-radius:9px;box-shadow:0 2px 5px #0003}
+#globe-panel .journey-stat strong{font-size:30px!important;line-height:1!important}
+#globe-panel .journey-stat span{font-size:11px;line-height:1.2}
+#globe-panel .stage:has(.tip.show) .journey-summary{opacity:0}
+#globe-panel .legend{margin-top:7px;min-height:17px;font-size:11px}
+#explorer-loading{min-height:var(--map-height)}
+#explorer-host iframe{border-radius:11px}
+@media(max-width:1100px) and (min-width:901px){
+ main#main,main#main.explorer-open{grid-template-columns:205px minmax(0,1fr)}
+ #main>.features .feature{padding:14px 12px!important}
+}
+@media(max-width:900px){
+ main#main,main#main.explorer-open{grid-template-columns:minmax(0,1fr);grid-template-areas:"tiles" "toolbar" "explorer";width:calc(100% - 26px)!important;gap:8px}
+ #main>.features,#main.explorer-open>.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px!important}
+ #main>.features .feature,#main.explorer-open>.features .feature{flex-direction:row;align-items:center;padding:11px 12px;gap:9px;min-height:100px}
+ #main>.features .book-feature img{width:44px;max-height:75px;flex:0 0 auto;margin:0}
+ #main>.features .feature h2{font-size:21px;margin:0 0 4px}
+ #main>.features .feature p{font-size:11px;line-height:1.3;margin:0 0 3px}
+ #main>.features .feature .tile-action{font-size:10px;padding:3px 5px;margin:4px 0 0}
+ #main>.explorer-toolbar{margin:0}
+}
+@media(max-width:600px){
+ main#main,main#main.explorer-open{width:calc(100% - 18px)!important}
+ #explorer-shell{--map-height:clamp(360px,100cqw,450px)}
+ #main>.features .feature,#main.explorer-open>.features .feature{min-height:98px;padding:9px 8px;gap:6px}
+ #main>.features .feature h2{font-size:17px}
+ #main>.features .feature p{font-size:10px;overflow-wrap:anywhere}
+ #main>.features .book-feature img{width:32px;max-height:55px}
+ #globe-panel .control-strip{top:6px!important;left:6px!important;right:6px!important}
+ #globe-panel .control-strip .controls{gap:4px}
+ #globe-panel .control-strip .controls button{font-size:10px;min-height:29px;padding:5px 6px}
+ #globe-panel #rotation{margin-left:0}
+ #globe-panel .viewlabel{top:70px!important;right:7px!important;font-size:10px}
+ #globe-panel .journey-summary{top:auto!important;bottom:31px!important;left:6px!important;width:auto!important;max-width:calc(100% - 64px);flex-direction:row!important;flex-wrap:wrap;gap:4px!important;align-items:stretch}
+ #globe-panel .journey-summary-header{flex:1 0 100%;font-size:10px;flex-direction:row;justify-content:space-between}
+ #globe-panel .journey-summary h1{font-size:11px}
+ #globe-panel .journey-stat{min-height:42px!important;max-width:105px;padding:5px 7px!important;gap:2px!important}
+ #globe-panel .journey-stat strong{font-size:23px!important}
+ #globe-panel .journey-stat span{font-size:9px}
+}
+@media(max-width:360px){#main>.features .feature h2{font-size:16px}#main>.features .book-feature img{width:26px}#main>.features .feature .tile-action{font-size:9px;white-space:normal}}
+/* Don't distribute spare viewport height between grid rows. Keep the viewport's
+   top edge fixed when switching between a short globe and a tall record view. */
+main#main,main#main.explorer-open{align-content:start!important;grid-auto-rows:max-content!important}
+#main>.explorer-toolbar,#main.explorer-open>.explorer-toolbar{margin:12px 0 0!important}
+@media(max-width:900px){#main>.explorer-toolbar,#main.explorer-open>.explorer-toolbar{margin:0!important}}
+main#main,main#main.explorer-open{grid-template-rows:auto auto!important}
+@media(max-width:900px){main#main,main#main.explorer-open{grid-template-rows:auto auto auto!important}}
+/* The older phone layout used display:contents for a grid tile. The new
+   rail has a normal cover-and-content flex tile, so restore its text group. */
+#main>.features .feature-content{display:block!important;flex:1 1 auto;min-width:0}
+@media(max-width:600px){
+ #main>.features .book-feature .feature-content{display:block!important;flex:1 1 0;min-width:0;max-width:100%}
+ #main>.features .book-feature h2,#main>.features .book-feature p,#main>.features .book-feature .tile-action{max-width:100%;overflow-wrap:normal;word-break:normal}
+ #main>.features .book-feature .tile-action{white-space:normal}
+ #globe-panel .journey-summary{bottom:51px!important}
+}
+@media(max-width:350px){.explorer-views{min-height:76px;align-content:flex-start}}
+
+/* The activity control is the most useful place for the existing parkrun logo. */
+.explorer-activity button[data-explorer-activity=parkruns]{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.explorer-parkrun-logo{width:24px;height:24px;flex:none;object-fit:contain;border-radius:4px}
+#main>.features .feature:focus-visible{outline:2px solid #d6efc5;outline-offset:3px}
+#main>.features .feature:hover h2::after{opacity:1}
+@media(max-width:600px){.explorer-parkrun-logo{width:21px;height:21px}.explorer-activity button[data-explorer-activity=parkruns]{gap:5px}}
+
+/* v16: the running journey has a clear title and two distinct visual categories. */
+.explorer-journey{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
+.explorer-title{font:650 clamp(15px,1.42vw,20px)/1.2 system-ui,sans-serif;letter-spacing:-.025em;color:#e4efee;margin:0}
+.explorer-views{display:flex;flex-wrap:nowrap;align-items:stretch;gap:9px;padding-left:9px;border-left:1px solid #96c9be28;min-height:0}
+.explorer-map-group{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid #76a5a04d;border-radius:9px;background:#0b1c28;min-width:0}
+.explorer-map-category{font-weight:800!important;color:#a8bfca!important;min-height:34px!important;padding:7px 11px!important;flex:none}
+.explorer-map-category[aria-pressed=true]{color:#87e2cc!important;background:transparent!important;border-color:transparent!important}
+.explorer-map-subviews{display:flex;align-items:stretch;gap:2px;min-width:0;border-left:1px solid #8cc6b128;padding-left:4px}
+.explorer-map-subviews button{min-height:34px!important;padding:7px 10px!important}
+.explorer-challenges-button{color:#e6c690!important;border:1px solid #d5ab656c!important;background:#222830!important;font-weight:750!important;align-self:stretch}
+.explorer-challenges-button[aria-pressed=true]{background:#e5c28a!important;color:#112630!important;border-color:#e5c28a!important;box-shadow:0 2px 6px #0003}
+.explorer-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#globe-panel .journey-summary-header{min-height:15px}
+#main>.features .research-feature{background:linear-gradient(145deg,#193c43,#102830)}
+.research-graphic{align-self:center;display:grid;place-items:center;position:relative;width:88px;height:80px;margin:4px 0 2px;flex:none}
+.research-paper{background:#e9f1e7;border:1px solid #d7ecdf;border-radius:4px;width:53px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#164b4b;box-shadow:5px 5px 0 #83bca8,10px 9px 0 #538779,12px 12px 14px #0005;transform:rotate(-7deg);position:relative}
+.research-paper span{font:800 30px/1 system-ui,sans-serif;color:#225f59}
+.research-paper i{display:block;width:60%;height:2px;background:#87a79c;border-radius:2px}
+.research-paper i:last-child{width:45%}
+#main>.features .research-feature .research-papers{font-size:12px;font-weight:650;color:#9be0ce;margin:0}
+#main>.features .book-feature img{transform:perspective(500px) rotateY(-12deg) rotateZ(-6deg);box-shadow:4px 4px 0 #e0d9c8,6px 6px 0 #b6ad98,8px 9px 14px #1e2b3045;margin:8px 4px 8px;transform-origin:center}
+@media(min-width:901px) and (max-width:1180px){.explorer-journey{gap:7px}.explorer-title{font-size:16px}.explorer-group button{padding-inline:9px}.explorer-map-subviews button{padding-inline:7px!important}}
+@media(max-width:900px){.explorer-journey{width:100%;justify-content:center;gap:4px}.explorer-title{font-size:17px;text-align:center}.explorer-activity{width:auto}.explorer-views{border-left:0;padding:0;min-height:0}.research-graphic{width:56px;height:60px;margin-right:3px}.research-paper{width:36px;height:48px;box-shadow:3px 3px 0 #83bca8,6px 6px 0 #538779,8px 8px 10px #0004}.research-paper span{font-size:22px}.research-paper i{height:1.5px}.research-paper{gap:4px}}
+@media(max-width:600px){
+ .explorer-journey{display:grid;grid-template-columns:1fr;gap:3px}
+ .explorer-title{font-size:15px;padding:1px 5px;line-height:1.2}
+ .explorer-activity{justify-content:center;width:100%}
+ .explorer-views{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,26%);gap:5px;width:100%;min-height:0!important}
+ .explorer-map-group{flex-direction:column;gap:2px;align-items:stretch;padding:3px}
+ .explorer-map-category{font-size:11px!important;min-height:22px!important;padding:3px!important;line-height:1.15!important}
+ .explorer-map-subviews{border-left:0;border-top:1px solid #94c1b42b;padding:2px 0 0;gap:2px}
+ .explorer-map-subviews button{font-size:11.5px!important;min-height:33px!important;flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:5px 3px!important}
+ .explorer-challenges-button{font-size:11px!important;min-height:58px!important;padding:4px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.2}
+ .research-graphic{width:32px;height:46px;margin:0 2px 0 0}.research-paper{width:25px;height:34px;gap:2px;box-shadow:2px 2px 0 #83bca8,4px 4px 0 #538779,5px 7px 8px #0004}.research-paper span{font-size:16px}
+ #main>.features .research-feature .research-papers{font-size:10px;line-height:1.2}
+ #main>.features .feature h2{font-size:16px;overflow-wrap:anywhere}
+ #main>.features .book-feature img{width:34px;margin:2px 4px 2px 2px;box-shadow:2px 2px 0 #e0d9c8,3px 3px 0 #b6ad98,4px 5px 9px #1e2b3045}
+}
+@media(max-width:350px){.explorer-map-subviews button{font-size:10.5px!important}.explorer-challenges-button{font-size:10px!important}.explorer-title{font-size:14px}.research-graphic{width:27px}.research-paper{width:22px;height:31px}#main>.features .feature h2{font-size:14px}#main>.features .book-feature img{width:28px}}
+
+#globe-panel button.journey-stat{position:relative;cursor:pointer;pointer-events:auto;font:inherit;color:inherit;text-align:left;width:100%;border:1px solid #6c989c85}
+#globe-panel button.journey-stat:hover{border-color:#86e5ce}
+#globe-panel button.journey-stat::after{position:absolute;content:'↗';right:9px;top:7px;color:#90dece;font:700 12px/1 system-ui,sans-serif}
+#globe-panel button.journey-stat[hidden]{display:none!important}
+#globe-panel .journey-denom{font-size:14px;color:#b5d8d8}
+@media(max-width:600px){#globe-panel .journey-summary{width:min(280px,calc(100% - 48px))!important;max-width:none!important;flex-wrap:wrap}#globe-panel .journey-stat{flex:1 1 0;min-width:0!important;width:auto!important;max-width:none!important;padding:5px!important}#globe-panel button.journey-stat::after{display:none}#globe-panel .journey-denom{font-size:11px}}
+
+@media(min-width:601px){#globe-panel button.journey-stat::after{content:'';width:7px;height:7px;top:10px;right:10px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;box-sizing:border-box}#globe-panel button.journey-stat::before{content:'';position:absolute;top:13px;right:9px;width:10px;height:1.6px;background:#81dfcf;transform:rotate(-45deg)}}
+
+
+/* v17: the journey is a page heading, not a tab. Maps is a static group label. */
+#main>.explorer-header{grid-area:toolbar;display:grid;grid-template-columns:244px minmax(0,1fr);align-items:center;gap:12px;min-width:0;margin:12px 0 0}
+#main>.explorer-header>.explorer-title{font:500 clamp(23px,2.1vw,30px)/1.12 Georgia,serif;letter-spacing:-.03em;color:#edf4f2;margin:0;padding:0 2px;text-align:left;overflow-wrap:normal;cursor:default}
+#main>.explorer-header>.explorer-toolbar{margin:0!important;min-width:0;gap:8px;align-items:center;padding:6px 9px}
+.explorer-toolbar .explorer-journey{flex:0 1 auto;width:auto;display:flex;align-items:center;gap:0}
+.explorer-toolbar .explorer-activity{width:auto}
+.explorer-toolbar .explorer-views{align-items:center;gap:9px}
+.explorer-map-group{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:1px 5px 1px 2px!important;border:0;background:transparent;border-radius:0}
+.explorer-map-category{display:block;cursor:default;text-transform:uppercase;letter-spacing:.13em;color:#a6bbc4!important;font:650 10px/1.1 system-ui,sans-serif!important;padding:0 0 4px 5px!important;min-height:0!important;text-align:left;white-space:normal}
+.explorer-map-subviews{border:0;padding:0}
+.explorer-map-subviews button{min-height:33px!important}
+.explorer-toolbar .explorer-challenges-button{align-self:flex-end;min-height:37px!important}
+@media(min-width:901px) and (max-width:1100px){#main>.explorer-header{grid-template-columns:205px minmax(0,1fr)}#main>.explorer-header>.explorer-title{font-size:23px}}
+@media(max-width:900px){
+ #main>.explorer-header{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:2px 0 0}
+ #main>.explorer-header>.explorer-title{font-size:24px;padding:2px 1px 0}
+ #main>.explorer-header>.explorer-toolbar{justify-content:space-between}
+}
+@media(max-width:600px){
+ #main>.explorer-header>.explorer-title{font-size:22px}
+ #main>.explorer-header>.explorer-toolbar{gap:4px;padding:5px 6px}
+ .explorer-toolbar .explorer-journey,.explorer-toolbar .explorer-activity{width:100%;justify-content:center}
+ .explorer-toolbar .explorer-views{gap:6px;align-items:end;grid-template-columns:minmax(0,1fr) minmax(74px,26%)}
+ .explorer-toolbar .explorer-map-category{font-size:9px!important;line-height:1.15!important;padding:0 0 3px 4px!important;min-height:0!important}
+ .explorer-toolbar .explorer-map-group{padding:0!important}
+ .explorer-toolbar .explorer-map-subviews{gap:4px;border:0;padding:0}
+ .explorer-toolbar .explorer-challenges-button{min-height:34px!important}
+}
+@media(max-width:350px){#main>.explorer-header>.explorer-title{font-size:21px}}
+
+
+/* A real-looking book at a three-quarter angle, with its own title rather than
+   another generic Book label. Preserve the actual English title. */
+#main>.features .book-feature .book-tile-model{width:min(112px,70%);aspect-ratio:1008/1430;align-self:center;flex:none;perspective:300px;position:relative;margin:8px 8px 4px;filter:drop-shadow(3px 6px 6px #24372f42)}
+#main>.features .book-feature .book-tile-object{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-32deg);transform-origin:center}
+#main>.features .book-feature .book-tile-object::after{content:'';position:absolute;left:100%;top:1px;bottom:1px;width:16px;transform-origin:left center;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f6f2e7 0 1px,#d1cab8 1px 2px,#e7e1d2 2px 3px);border-bottom:1px solid #b6ad98;border-top:1px solid #ddd7c8}
+#main>.features .book-feature .book-tile-object img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;box-shadow:none!important;object-fit:contain;display:block}
+#main>.features .book-feature .book-tile-title{font:500 clamp(20px,1.9vw,25px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.043em;color:#173235;margin:0;text-wrap:pretty}
+#main>.features .book-feature .book-tile-title span{display:block;font-weight:650}
+#main>.features .book-feature .book-tile-title em{display:block;margin-top:3px;font:italic 400 .86em/1.12 Georgia,serif;letter-spacing:-.026em;color:#405551}
+#main>.features .research-paper-chart{display:flex;align-items:end;justify-content:center;gap:3px;width:61%;height:43%;flex:none;margin-bottom:1px}
+#main>.features .research-paper-chart i{display:block;width:24%;background:#46867b;height:38%;border-radius:1px}
+#main>.features .research-paper-chart i:nth-child(2){height:69%;background:#629d90}
+#main>.features .research-paper-chart i:nth-child(3){height:100%;background:#2f7167}
+@media(min-width:601px) and (max-width:900px){#main>.features .book-feature .book-tile-model{width:50px;margin:2px 7px 2px 0;perspective:270px}#main>.features .book-feature .book-tile-object::after{width:7px}#main>.features .book-feature .book-tile-title{font-size:20px}}
+@media(max-width:600px){
+ #main>.features .book-feature .book-tile-model{width:43px;margin:4px 4px 3px 0;perspective:150px}
+ #main>.features .book-feature .book-tile-object::after{width:6px}
+ #main>.features .book-feature .book-tile-title{font-size:16px;line-height:1.04;letter-spacing:-.04em}
+ #main>.features .research-paper-chart{gap:1px}
+}
+@media(max-width:350px){#main>.features .book-feature .book-tile-model{width:35px;margin-right:2px}#main>.features .book-feature .book-tile-title{font-size:14px}}
+
+/* Research is an editorial feature, not an illustrated scorecard. */
+#main>.features .research-feature{justify-content:center;align-items:flex-start!important;gap:0;min-height:110px!important;padding:18px 15px!important}
+#main>.features .research-feature h2{margin-bottom:6px}
+#main>.features .research-feature p{margin:0}
+@media(max-width:900px){#main>.features .research-feature{min-height:100px!important;padding:11px 12px!important;align-items:center!important}}
+@media(max-width:600px){#main>.features .research-feature{min-height:98px!important;padding:9px 10px!important}}
+
+/* A single row: activities and the one alternative, Challenges. */
+#main>.explorer-header>.explorer-toolbar{justify-content:space-between}
+.explorer-toolbar .explorer-views{width:auto;display:flex;align-items:center;justify-content:flex-end;min-height:0!important;border:0;padding:0}
+.explorer-toolbar .explorer-challenges-button{align-self:center;min-height:38px!important}
+@media(max-width:600px){
+ #main>.explorer-header>.explorer-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:5px}
+ .explorer-toolbar .explorer-journey{min-width:0!important;width:100%!important}
+ .explorer-toolbar .explorer-activity{width:100%!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .explorer-toolbar .explorer-activity button{min-width:0!important;font-size:12px!important;font-weight:750;padding:7px 4px!important;white-space:normal!important;line-height:1.15;overflow-wrap:normal;min-height:35px}
+ .explorer-toolbar .explorer-parkrun-logo{width:18px;height:18px}
+ .explorer-toolbar .explorer-views{display:flex;width:auto!important;gap:0;min-width:0;align-items:center}
+ .explorer-toolbar .explorer-challenges-button{min-height:35px!important;font-size:11.5px!important;padding:5px 8px!important;white-space:normal}
+}
+@media(max-width:350px){.explorer-toolbar .explorer-activity button{font-size:11px!important}.explorer-toolbar .explorer-challenges-button{font-size:10.5px!important;padding-inline:5px!important}}
+/* The actual spine artwork, viewed from the left just like the book preview. */
+#main>.features .book-feature .book-tile-object{transform:rotateY(32deg)}
+#main>.features .book-feature .book-tile-object::after{content:none}
+#main>.features .book-feature .book-tile-object::before{content:'';position:absolute;right:100%;top:0;bottom:0;width:16px;transform-origin:right center;transform:rotateY(-90deg);background:url('book-spine.webp') center/100% 100% no-repeat}
+@media(min-width:601px) and (max-width:900px){#main>.features .book-feature .book-tile-object::before{width:7px}}
+@media(max-width:600px){#main>.features .book-feature .book-tile-object::before{width:6px}}
+
+.explorer-toolbar .explorer-challenges-button[data-return-to-map=true]{background:#222830!important;color:#f0d7a4!important;border-color:#e5c28a!important}
+@media(max-width:600px){.explorer-toolbar .explorer-challenges-button[data-return-to-map=true]{max-width:104px;line-height:1.15}}
