@@ -3,7 +3,8 @@
 (() => {
   const embedded = new URLSearchParams(location.search).get('explorer') === '1' && parent !== window;
   if (embedded) document.documentElement.classList.add('explorer-embedded');
-  const notify = (type, payload={}) => { if(embedded){if(type==='ll-explorer-layer'&&payload.view)document.documentElement.dataset.explorerView=payload.view;parent.postMessage({type, ...payload}, '*');} };
+  let latestCamera;
+  const notify = (type, payload={}) => { if(embedded){if(type==='ll-explorer-request-view'&&payload.view==='globe'&&!payload.camera&&latestCamera)payload={...payload,camera:latestCamera};if(type==='ll-explorer-layer'&&payload.view)document.documentElement.dataset.explorerView=payload.view;parent.postMessage({type, ...payload}, '*');} };
   const names = {'Ire':'Ireland','N Ireland':'Northern Ireland','Ger':'Germany','Fra':'France','NL':'Netherlands','Mal':'Malta','Hun':'Hungary','AUS':'Australia','USA':'United States','Lichenstein':'Liechtenstein'};
   const countryName = x => names[x] || x;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,15 +42,74 @@
     dialog.addEventListener('close',()=>{dialog.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true});},{once:true});
     dialog.showModal();
   }
+ const toolLabels={"en":["Switch to map","Switch to globe","Reset view","Full screen","Exit full screen"],"ga":["Athraigh go léarscáil","Athraigh go cruinneog","Athshocraigh an t-amharc","Lánscáileán","Scoir den lánscáileán"],"fr":["Passer à la carte","Passer au globe","Réinitialiser la vue","Plein écran","Quitter le plein écran"],"de":["Zur Karte wechseln","Zum Globus wechseln","Ansicht zurücksetzen","Vollbild","Vollbild beenden"],"es":["Cambiar al mapa","Cambiar al globo","Restablecer vista","Pantalla completa","Salir de pantalla completa"],"pt":["Mudar para o mapa","Mudar para o globo","Repor vista","Ecrã inteiro","Sair do ecrã inteiro"],"it":["Passa alla mappa","Passa al globo","Ripristina vista","Schermo intero","Esci da schermo intero"],"nl":["Naar de kaart","Naar de wereldbol","Weergave herstellen","Volledig scherm","Volledig scherm verlaten"],"pl":["Przełącz na mapę","Przełącz na globus","Resetuj widok","Pełny ekran","Wyjdź z pełnego ekranu"],"da":["Skift til kort","Skift til globus","Nulstil visning","Fuld skærm","Afslut fuld skærm"],"sv":["Byt till karta","Byt till jordglob","Återställ vy","Helskärm","Avsluta helskärm"],"no":["Bytt til kart","Bytt til globus","Tilbakestill visning","Fullskjerm","Avslutt fullskjerm"],"fi":["Vaihda karttaan","Vaihda maapalloon","Palauta näkymä","Koko näyttö","Poistu koko näytöstä"],"zh-CN":["切换到地图","切换到地球仪","重置视图","全屏","退出全屏"],"zh-TW":["切換至地圖","切換至地球儀","重設視圖","全螢幕","退出全螢幕"],"ja":["地図に切り替え","地球儀に切り替え","表示をリセット","全画面","全画面を終了"],"ko":["지도로 전환","지구본으로 전환","보기 초기화","전체 화면","전체 화면 종료"],"et":["Lülitu kaardile","Lülitu gloobusele","Lähtesta vaade","Täisekraan","Välju täisekraanilt"]};
+
+ const toolPaths=[
+ '<path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/>',
+ '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ '<path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/>',
+ '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
+ '<path d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5"/>'];
+ function setTool(button,index,lang){
+   const name=(toolLabels[lang]||toolLabels.en)[index];
+   button.classList.add('ll-visual-tool','notranslate');
+   button.setAttribute('translate','no');button.type='button';
+   button.title=name;button.setAttribute('aria-label',name);
+   if(button.dataset.llTool!==String(index)){
+     button.dataset.llTool=index;
+     button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+toolPaths[index]+'</svg>';
+   }
+ }
+ function createTool(index,lang,action){
+   const button=document.createElement('button');setTool(button,index,lang);
+   button.addEventListener('click',action);return button;
+ }
+
   function configureGlobeButton(button){
-    if(!embedded||!button)return;
-    const labels={en:'Globe',ga:'Cruinneog',fr:'Globe',de:'Globus',es:'Globo',pt:'Globo',it:'Globo',nl:'Wereldbol',pl:'Globus',da:'Globus',sv:'Jordglob',no:'Globus',fi:'Maapallo','zh-CN':'地球仪','zh-TW':'地球儀',ja:'地球儀',ko:'지구본',et:'Maailmagloobus'};
-    const icon=document.createElement('span');icon.className='explorer-globe-symbol';icon.setAttribute('aria-hidden','true');
-    const label=document.createElement('span');label.className='explorer-globe-label notranslate';label.setAttribute('translate','no');
-    button.classList.add('explorer-globe-return');button.replaceChildren(icon,label);
-    function localize(lang){label.textContent=labels[lang]||labels.en;button.title=label.textContent;button.setAttribute('aria-label',label.textContent);}
-    localize(new URLSearchParams(location.search).get('lang')||'en');
-    window.addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='ll-explorer-language')localize(e.data.lang);});
+    if(!button)return;
+    const card=button.closest('.mapcard,.pr-map-card'),surface=card?.querySelector('.mapwrap,.pr-map-frame');
+    if(!card||!surface)return;
+    let lang=new URLSearchParams(location.search).get('lang')||'en', expanded=false,nativeExpanded=false;
+    try{if(!embedded)lang=JSON.parse(localStorage.getItem('ll-site-language-v2'))?.lang||lang;}catch(_){}
+    const group=document.createElement('div');group.className='ll-visual-tools';
+    const reset=embedded?createTool(2,lang,()=>{
+      const county=document.documentElement.dataset.explorerView==='counties';
+      notify('ll-explorer-request-view',{view:county?'counties':'map',camera:{region:county?'isles':document.querySelector('#pr-map')?'home':'europe'}});
+    }):button;
+    const globe=embedded?button:createTool(1,lang,()=>{
+      location.href='index.html#'+(document.querySelector('#pr-map')?'parkruns/globe':'marathons/globe');
+    });
+    const full=createTool(3,lang,()=>{
+      if(embedded){notify('ll-explorer-toggle-fullscreen');return;}
+      setExpanded(!expanded);
+    });
+    function paint(){setTool(globe,1,lang);setTool(reset,2,lang);setTool(full,expanded?4:3,lang);}
+    function syncExpanded(){
+      if(embedded)document.documentElement.classList.toggle('ll-map-expanded',expanded);
+      else{card.classList.toggle('ll-map-expanded-local',expanded);document.documentElement.classList.toggle('ll-visual-lock',expanded);}
+      paint();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+    }
+    function setExpanded(value){
+      expanded=value;syncExpanded();
+      if(value&&card.requestFullscreen&&!document.fullscreenElement){
+        try{Promise.resolve(card.requestFullscreen()).then(()=>{nativeExpanded=true;}).catch(()=>{});}catch(_){}
+      }else if(!value&&document.fullscreenElement===card){document.exitFullscreen?.().catch(()=>{});}
+    }
+    group.append(globe,reset,full);surface.append(group);paint();
+    window.addEventListener('ll:language',e=>{lang=e.detail?.lang||'en';paint();});
+    window.addEventListener('message',e=>{
+      if(e.source!==parent)return;
+      if(e.data?.type==='ll-explorer-language'){lang=e.data.lang;paint();}
+      if(embedded&&e.data?.type==='ll-explorer-expanded'&&expanded!==!!e.data.expanded){expanded=!!e.data.expanded;syncExpanded();}
+    });
+    document.addEventListener('fullscreenchange',()=>{
+      if(document.fullscreenElement===card)nativeExpanded=true;
+      else if(nativeExpanded){nativeExpanded=false;expanded=false;syncExpanded();}
+    });
+    window.addEventListener('keydown',e=>{
+      if(e.key!=='Escape'||!expanded)return;e.preventDefault();
+      if(embedded)notify('ll-explorer-exit-fullscreen');else setExpanded(false);
+    });
   }
   function durationSince(date){
     const start=new Date(date+'T12:00:00'),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
@@ -206,7 +266,7 @@
   function connect({map,apply,challenge,region}){
     if(!embedded)return;
     let active='map';
-    const tellCamera=()=>{if(!map?._loaded)return; const c=map.getCenter();notify('ll-explorer-camera',{lat:c.lat,lon:c.lng,zoom:map.getZoom(),height:map.getSize().y,region:region?.()||null});};
+    const tellCamera=()=>{if(!map?._loaded)return; const c=map.getCenter();latestCamera={lat:c.lat,lon:c.lng,zoom:map.getZoom(),height:map.getSize().y,region:region?.()||null};notify('ll-explorer-camera',latestCamera);};
     map?.on('moveend',tellCamera);
     window.addEventListener('message',e=>{
       if(e.source!==parent||e.data?.type!=='ll-explorer-command')return;

@@ -31,7 +31,30 @@
  const groupLabels={"en": ["Maps", "My running journey"], "ga": ["Léarscáileanna", "Mo thuras reatha"], "fr": ["Cartes", "Mon parcours de coureur"], "de": ["Karten", "Meine Laufgeschichte"], "es": ["Mapas", "Mi trayectoria como corredor"], "pt": ["Mapas", "O meu percurso na corrida"], "it": ["Mappe", "Il mio percorso di corsa"], "nl": ["Kaarten", "Mijn hardloopverhaal"], "pl": ["Mapy", "Moja biegowa historia"], "da": ["Kort", "Min løberejse"], "sv": ["Kartor", "Min löparresa"], "no": ["Kart", "Min løpereise"], "fi": ["Kartat", "Juoksumatkani"], "zh-CN": ["地图", "我的跑步历程"], "zh-TW": ["地圖", "我的跑步歷程"], "ja": ["地図", "私のランニングの歩み"], "ko": ["지도", "나의 러닝 여정"], "et": ["Kaardid", "Minu jooksuteekond"]};
  const mapBackLabels={en:'Back to map',ga:'Ar ais chuig an léarscáil',fr:'Retour à la carte',de:'Zur Karte',es:'Volver al mapa',pt:'Voltar ao mapa',it:'Torna alla mappa',nl:'Terug naar kaart',pl:'Wróć do mapy',da:'Tilbage til kort',sv:'Till kartan',no:'Tilbake til kart',fi:'Takaisin kartalle','zh-CN':'返回地图','zh-TW':'返回地圖',ja:'地図に戻る',ko:'지도로 돌아가기',et:'Tagasi kaardile'};
  const completedLabels={en:'Completed events',ga:'Imeachtaí críochnaithe',fr:'Épreuves terminées',de:'Abgeschlossene Läufe',es:'Pruebas completadas',pt:'Provas concluídas',it:'Eventi completati',nl:'Voltooide evenementen',pl:'Ukończone biegi',da:'Gennemførte løb',sv:'Genomförda lopp',no:'Fullførte løp',fi:'Suoritetut tapahtumat','zh-CN':'已完成赛事','zh-TW':'已完成賽事',ja:'完走イベント',ko:'완주 이벤트',et:'Lõpetatud võistlused'};
+ const toolLabels={"en":["Switch to map","Switch to globe","Reset view","Full screen","Exit full screen"],"ga":["Athraigh go léarscáil","Athraigh go cruinneog","Athshocraigh an t-amharc","Lánscáileán","Scoir den lánscáileán"],"fr":["Passer à la carte","Passer au globe","Réinitialiser la vue","Plein écran","Quitter le plein écran"],"de":["Zur Karte wechseln","Zum Globus wechseln","Ansicht zurücksetzen","Vollbild","Vollbild beenden"],"es":["Cambiar al mapa","Cambiar al globo","Restablecer vista","Pantalla completa","Salir de pantalla completa"],"pt":["Mudar para o mapa","Mudar para o globo","Repor vista","Ecrã inteiro","Sair do ecrã inteiro"],"it":["Passa alla mappa","Passa al globo","Ripristina vista","Schermo intero","Esci da schermo intero"],"nl":["Naar de kaart","Naar de wereldbol","Weergave herstellen","Volledig scherm","Volledig scherm verlaten"],"pl":["Przełącz na mapę","Przełącz na globus","Resetuj widok","Pełny ekran","Wyjdź z pełnego ekranu"],"da":["Skift til kort","Skift til globus","Nulstil visning","Fuld skærm","Afslut fuld skærm"],"sv":["Byt till karta","Byt till jordglob","Återställ vy","Helskärm","Avsluta helskärm"],"no":["Bytt til kart","Bytt til globus","Tilbakestill visning","Fullskjerm","Avslutt fullskjerm"],"fi":["Vaihda karttaan","Vaihda maapalloon","Palauta näkymä","Koko näyttö","Poistu koko näytöstä"],"zh-CN":["切换到地图","切换到地球仪","重置视图","全屏","退出全屏"],"zh-TW":["切換至地圖","切換至地球儀","重設視圖","全螢幕","退出全螢幕"],"ja":["地図に切り替え","地球儀に切り替え","表示をリセット","全画面","全画面を終了"],"ko":["지도로 전환","지구본으로 전환","보기 초기화","전체 화면","전체 화면 종료"],"et":["Lülitu kaardile","Lülitu gloobusele","Lähtesta vaade","Täisekraan","Välju täisekraanilt"]};
+
+ const toolPaths=[
+ '<path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/>',
+ '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ '<path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/>',
+ '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
+ '<path d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5"/>'];
+ function setTool(button,index,lang){
+   const name=(toolLabels[lang]||toolLabels.en)[index];
+   button.classList.add('ll-visual-tool','notranslate');
+   button.setAttribute('translate','no');button.type='button';
+   button.title=name;button.setAttribute('aria-label',name);
+   if(button.dataset.llTool!==String(index)){
+     button.dataset.llTool=index;
+     button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+toolPaths[index]+'</svg>';
+   }
+ }
+ function createTool(index,lang,action){
+   const button=document.createElement('button');setTool(button,index,lang);
+   button.addEventListener('click',action);return button;
+ }
  const lastMaps={marathons:{view:"globe"},parkruns:{view:"globe"}};
+ let expanded=false,nativeExpanded=false,globeTools;
  function translate(lang){
    language=strings[lang]?lang:'en';const s=strings[language];
    document.querySelectorAll('[data-explorer-label]').forEach(x=>{const i=Number(x.dataset.explorerLabel);x.textContent=i>=13?(groupLabels[language]||groupLabels.en)[i-13]:(s[i]||'');});
@@ -39,6 +62,7 @@
    if(view==='challenges'){const label=mapBackLabels[language]||mapBackLabels.en;challengeButton.textContent='← '+label;challengeButton.setAttribute('aria-label',label);challengeButton.removeAttribute('aria-pressed');challengeButton.dataset.returnToMap='true';}
    else{challengeButton.textContent=s[6];challengeButton.removeAttribute('aria-label');challengeButton.setAttribute('aria-pressed','false');delete challengeButton.dataset.returnToMap;}
    $('journey-heading').textContent=s[activity==='marathons'?7:8];$('journey-count-label').textContent=completedLabels[language]||completedLabels.en;$('journey-country-label').textContent=s[11];$('journey-events-shortcut').title=s[3];$('journey-country-shortcut').title=s[11]+' — '+s[3];$('journey-county-shortcut').title='GB & I '+s[5];
+   if(globeTools){setTool(globeTools[0],0,language);setTool(globeTools[1],2,language);setTool(globeTools[2],expanded?4:3,language);}
    Object.values(frames).forEach(f=>f.contentWindow?.postMessage({type:'ll-explorer-language',lang:language},'*'));
  }
  window.addEventListener('ll:language',e=>translate(e.detail?.lang||'en'));
@@ -46,12 +70,40 @@
  const post=(frame,message)=>frame?.contentWindow?.postMessage(message,'*');
  const initialCamera=(a,v)=>({region:v==='counties'?'isles':a==='marathons'?'europe':'home'});
  const command=(f,a,v,camera)=>post(f,{type:'ll-explorer-command',view:v,camera:camera||initialCamera(a,v)});
+
+ function syncExpanded(){
+   visual.classList.toggle('ll-visual-expanded',expanded);
+   document.documentElement.classList.toggle('ll-visual-lock',expanded);
+   if(globeTools)setTool(globeTools[2],expanded?4:3,language);
+   Object.values(frames).forEach(f=>post(f,{type:'ll-explorer-expanded',expanded}));
+   requestAnimationFrame(viewport);
+ }
+ function setExpanded(value){
+   expanded=value;syncExpanded();
+   if(value&&visual.requestFullscreen&&!document.fullscreenElement){
+     try{Promise.resolve(visual.requestFullscreen()).then(()=>{nativeExpanded=true;}).catch(()=>{});}catch(_){}
+   }else if(!value&&document.fullscreenElement===visual){
+     document.exitFullscreen?.().catch(()=>{});
+   }
+ }
+ document.addEventListener('fullscreenchange',()=>{
+   if(document.fullscreenElement===visual)nativeExpanded=true;
+   else if(nativeExpanded){nativeExpanded=false;expanded=false;syncExpanded();}
+ });
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded){e.preventDefault();setExpanded(false);}});
+ const globeToolGroup=document.createElement('div');globeToolGroup.className='ll-visual-tools';
+ globeTools=[
+   createTool(0,language,()=>show(activity,'map',{camera:window.LLGlobe?.capture()})),
+   createTool(2,language,()=>{const key=activity==='parkruns'?'home':'europe';window.LLGlobe?.activate({region:key});}),
+   createTool(3,language,()=>setExpanded(!expanded))
+ ];
+ globeToolGroup.append(...globeTools);$('globe').append(globeToolGroup);
  const scrollToWorkspace=()=>document.querySelector('.explorer-header').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
 
  function route(a,v){return a==='marathons'&&v==='globe'?'#home':'#'+a+(v==='map'?'':'/'+v)}
  function parse(){let h=location.hash.slice(1).toLowerCase();if(h==='parkrun')h='parkruns';const [a,v]=h.split('/');if(!['marathons','parkruns'].includes(a))return ['marathons','globe'];if(v==='countries')return [a,'map',{region:'world'}];return [a,validViews.has(v)?v:'map'];}
  function viewport(){
-   const f=frames[activity];if(!f||f.hidden)return;const rect=f.getBoundingClientRect();const header=document.querySelector('.ll-header')?.getBoundingClientRect().height||0;
+   const f=frames[activity];if(!f||f.hidden)return;const rect=f.getBoundingClientRect();const header=expanded?0:document.querySelector('.ll-header')?.getBoundingClientRect().height||0;
    post(f,{type:'ll-explorer-viewport',top:Math.max(0,header-rect.top),height:Math.max(160,Math.min(innerHeight-header,rect.bottom-Math.max(header,rect.top)))});
  }
  window.addEventListener('scroll',viewport,{passive:true});window.addEventListener('resize',viewport,{passive:true});
@@ -61,7 +113,7 @@
   f.src=a+'.html?explorer=1&lang='+encodeURIComponent(language);f.style.height='680px';f.loading='eager';f.hidden=true;
   f.addEventListener('load',()=>{
     if(activity===a&&view!=='globe'){command(f,a,view,requestedCameras[a]);viewport();}
-    post(f,{type:'ll-explorer-language',lang:language});
+    post(f,{type:'ll-explorer-language',lang:language});post(f,{type:'ll-explorer-expanded',expanded});
   });host.append(f);frames[a]=f;return f;
  }
  function syncButtons(){
@@ -80,6 +132,7 @@
     const cam=window.LLGlobe?.capture();if(cam)cameras[a]=cam;
     window.LLGlobe?.pauseForMap(v==='map'&&camera?.region==='world'?'countries':v);
   }
+  if(v==='challenges'&&expanded)setExpanded(false);
   activity=a;view=v;main.dataset.activeExplorerView=v;syncButtons();
   if(push){const hash=route(a,v);if(location.hash!==hash)history.pushState(null,'',hash);}
   if(v==='globe'){
@@ -101,9 +154,11 @@
  window.addEventListener('message',e=>{
   const a=Object.keys(frames).find(k=>frames[k].contentWindow===e.source);if(!a||!e.data||typeof e.data!=='object')return;
   const d=e.data,f=frames[a];
+  if(d.type==='ll-explorer-toggle-fullscreen'&&a===activity&&view!=='challenges'&&view!=='globe'){setExpanded(!expanded);return;}
+  if(d.type==='ll-explorer-exit-fullscreen'&&a===activity&&expanded){setExpanded(false);return;}
   if(d.type==='ll-explorer-height'&&Number.isFinite(d.height)&&d.height>0&&d.height<100000){f.style.height=Math.ceil(d.height)+'px';viewport();}
   if(d.type==='ll-explorer-ready'){
-    ready[a]=true;if(a===activity&&view!=='globe'){loading.hidden=true;f.hidden=false;command(f,a,view,requestedCameras[a]);viewport();}
+    ready[a]=true;post(f,{type:'ll-explorer-expanded',expanded});if(a===activity&&view!=='globe'){loading.hidden=true;f.hidden=false;command(f,a,view,requestedCameras[a]);viewport();}
   }
   if(d.type==='ll-explorer-request-view'&&a===activity&&view!=='globe'&&['globe','map','counties'].includes(d.view)){show(a,d.view,{camera:d.camera});return;}
   if(d.type==='ll-explorer-camera'&&Number.isFinite(d.lat)&&Number.isFinite(d.lon))cameras[a]={lat:d.lat,lon:d.lon,zoom:d.zoom,height:d.height,region:d.region};

@@ -161,3 +161,20 @@ html.explorer-embedded .explorer-globe-return{display:inline-flex!important;gap:
  html.explorer-embedded .map-viewbar .explorer-globe-return::before{content:none!important}
  html.explorer-embedded .explorer-globe-return .explorer-globe-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+/* Compact, reciprocal visual controls. Keep them above the existing zoom buttons. */
+.ll-visual-tools{position:absolute!important;right:10px!important;bottom:106px!important;display:flex!important;flex-direction:column!important;align-items:center;gap:5px!important;z-index:670;pointer-events:none}
+.ll-visual-tools .ll-visual-tool{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;box-sizing:border-box!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:none!important;margin:0!important;padding:0!important;background:#102537f5!important;color:#eff8ff!important;border:1px solid #72969c!important;border-radius:7px!important;box-shadow:0 2px 6px #0003!important;cursor:pointer;pointer-events:auto;line-height:1!important}
+.ll-visual-tools .ll-visual-tool::before,.ll-visual-tools .ll-visual-tool::after{content:none!important}
+.ll-visual-tools .ll-visual-tool svg{width:20px;height:20px;display:block;pointer-events:none;flex:none}
+.ll-visual-tools .ll-visual-tool:hover{background:#205250!important}
+.ll-visual-tools .ll-visual-tool:focus-visible{outline:2px solid #9deee0;outline-offset:2px}
+.ll-visual-tools .ll-visual-tool:disabled{opacity:.45;cursor:default}
+html.ll-visual-lock,html.ll-visual-lock body{overflow:hidden!important;overscroll-behavior:none}
+@media(max-width:600px){.ll-visual-tools{right:6px!important;bottom:91px!important;gap:4px!important}.ll-visual-tools .ll-visual-tool{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}.ll-visual-tools .ll-visual-tool svg{width:18px;height:18px}}
+@media(max-height:360px) and (orientation:landscape){.ll-visual-tools{flex-direction:row!important;bottom:90px!important}}
+html.explorer-embedded.ll-map-expanded{--map-height:calc(100dvh - 8px)}
+html.explorer-embedded.ll-map-expanded .map-dashboard>.mapcard,html.explorer-embedded.ll-map-expanded .pr-map-card{border-radius:0!important}
+html.explorer-embedded.ll-map-expanded .page,html.explorer-embedded.ll-map-expanded main.wrap{overflow:hidden!important}
+.mapcard.ll-map-expanded-local,.pr-map-card.ll-map-expanded-local{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;z-index:2147483000!important;border-radius:0!important;margin:0!important;border:0!important;overflow:hidden!important;background:#07111e}
+.mapcard.ll-map-expanded-local .mapwrap,.pr-map-card.ll-map-expanded-local .pr-map-frame{height:100dvh!important;min-height:0!important;max-height:none!important;flex:1 1 auto!important}
+.ll-visual-tools #resetView,.ll-visual-tools #pr-map-reset{display:inline-flex!important}
