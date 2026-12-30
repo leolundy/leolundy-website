@@ -43,7 +43,7 @@
   }
   function configureGlobeButton(button){
     if(!embedded||!button)return;
-    const labels={en:'Globe',ga:'Cruinneog',fr:'Globe',de:'Globus',es:'Globo',pt:'Globo',it:'Globo',nl:'Wereldbol',pl:'Globus',da:'Globus',sv:'Jordglob',no:'Globus',fi:'Maapallo','zh-CN':'地球仪','zh-TW':'地球儀',ja:'地球儀',ko:'지구본'};
+    const labels={en:'Globe',ga:'Cruinneog',fr:'Globe',de:'Globus',es:'Globo',pt:'Globo',it:'Globo',nl:'Wereldbol',pl:'Globus',da:'Globus',sv:'Jordglob',no:'Globus',fi:'Maapallo','zh-CN':'地球仪','zh-TW':'地球儀',ja:'地球儀',ko:'지구본',et:'Maailmagloobus'};
     const icon=document.createElement('span');icon.className='explorer-globe-symbol';icon.setAttribute('aria-hidden','true');
     const label=document.createElement('span');label.className='explorer-globe-label notranslate';label.setAttribute('translate','no');
     button.classList.add('explorer-globe-return');button.replaceChildren(icon,label);
@@ -74,7 +74,7 @@
     const languageLabels={en:'Countries / territories',ga:'Tíortha / críocha',fr:'Pays / territoires',de:'Länder / Gebiete',
       es:'Países / territorios',pt:'Países / territórios',it:'Paesi / territori',nl:'Landen / gebieden',
       pl:'Kraje / terytoria',da:'Lande / territorier',sv:'Länder / territorier',no:'Land / territorier',
-      fi:'Maat / alueet','zh-CN':'国家 / 地区','zh-TW':'國家 / 地區',ja:'国・地域',ko:'국가 / 지역'};
+      fi:'Maat / alueet','zh-CN':'国家 / 地区','zh-TW':'國家 / 地區',ja:'国・地域',ko:'국가 / 지역',et:'Riigid / territooriumid'};
     function updateCountryAction(){
       const link=embedded&&document.documentElement.dataset.explorerView!=='challenges';
       if(link){card.removeAttribute('aria-haspopup');card.setAttribute('title',document.querySelector('[data-region=world]')?.textContent.trim()||'Worldwide');}
