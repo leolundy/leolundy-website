@@ -9,24 +9,24 @@
  const activityBtns=[...document.querySelectorAll('[data-explorer-activity]')];
  const viewBtns=[...document.querySelectorAll('[data-explorer-view]')];
  const strings={
- en:['Marathons','Parkruns','Globe','Venues','Countries','Counties','Challenges','Marathon history','Parkrun history','Marathons & ultras','Parkruns','Countries / territories','Loading explorer…'],
- ga:['Maratóin','Parkruns','Cruinneog','Ionaid','Tíortha','Contaetha','Dúshláin','Mo stair mharatóin','Mo stair Parkrun','Maratóin & ultramharatóin','Parkruns','Tíortha / críocha','Ag lódáil…'],
- fr:['Marathons','Parkruns','Globe','Lieux','Pays','Comtés','Défis','Mes marathons','Mes parkruns','Marathons et ultras','Parkruns','Pays / territoires','Chargement…'],
- de:['Marathons','Parkruns','Globus','Orte','Länder','Grafschaften','Challenges','Meine Marathons','Meine Parkruns','Marathons und Ultras','Parkruns','Länder / Gebiete','Wird geladen…'],
- es:['Maratones','Parkruns','Globo','Lugares','Países','Condados','Retos','Mis maratones','Mis parkruns','Maratones y ultras','Parkruns','Países / territorios','Cargando…'],
- pt:['Maratonas','Parkruns','Globo','Locais','Países','Condados','Desafios','As minhas maratonas','Os meus parkruns','Maratonas e ultras','Parkruns','Países / territórios','A carregar…'],
- it:['Maratone','Parkruns','Globo','Luoghi','Paesi','Contee','Sfide','Le mie maratone','I miei parkrun','Maratone e ultra','Parkruns','Paesi / territori','Caricamento…'],
- nl:['Marathons','Parkruns','Wereldbol','Locaties','Landen','Counties','Uitdagingen','Mijn marathons','Mijn parkruns','Marathons en ultras','Parkruns','Landen / gebieden','Laden…'],
- pl:['Maratony','Parkruny','Globus','Lokalizacje','Kraje','Hrabstwa','Wyzwania','Moje maratony','Moje parkruny','Maratony i ultra','Parkruny','Kraje / terytoria','Ładowanie…'],
- da:['Maratonløb','Parkruns','Globus','Steder','Lande','Grevskaber','Udfordringer','Mine maratonløb','Mine parkruns','Maraton og ultra','Parkruns','Lande / territorier','Indlæser…'],
- sv:['Maraton','Parkruns','Jordglob','Platser','Länder','Grevskap','Utmaningar','Mina maraton','Mina parkruns','Maraton och ultra','Parkruns','Länder / territorier','Laddar…'],
- no:['Maraton','Parkruns','Globus','Steder','Land','Grevskap','Utfordringer','Mine maraton','Mine parkruns','Maraton og ultra','Parkruns','Land / territorier','Laster…'],
- fi:['Maratonit','Parkrunit','Maapallo','Paikat','Maat','Kreivikunnat','Haasteet','Maratonhistoriani','Parkrun-historiani','Maratonit ja ultrat','Parkrunit','Maat / alueet','Ladataan…'],
- 'zh-CN':['马拉松','Parkrun','地球仪','赛事地点','国家','郡','挑战','我的马拉松记录','我的 Parkrun 记录','马拉松及超马','Parkrun','国家 / 地区','正在加载…'],
- 'zh-TW':['馬拉松','Parkrun','地球儀','賽事地點','國家','郡','挑戰','我的馬拉松紀錄','我的 Parkrun 紀錄','馬拉松及超馬','Parkrun','國家 / 地區','載入中…'],
- ja:['マラソン','Parkrun','地球儀','開催地','国','州・郡','チャレンジ','マラソンの記録','Parkrun の記録','マラソン・ウルトラ','Parkrun','国・地域','読み込み中…'],
- ko:['마라톤','Parkrun','지구본','개최지','국가','카운티','챌린지','마라톤 기록','Parkrun 기록','마라톤 및 울트라','Parkrun','국가 / 지역','불러오는 중…'],
- et:['Maratonid','Parkruns','Maailmagloobus','Toimumiskohad','Riigid','Maakonnad','Väljakutsed','Minu maratonid','Minu parkrunid','Maratonid ja ultrajooksud','Parkruns','Riigid / territooriumid','Laadimine…']
+ en:["Marathons & Ultras","Parkruns","Globe","Venues","Countries","Counties","Extras","Marathon history","Parkrun history","Marathons & ultras","Parkruns","Countries / territories","Loading explorer…"],
+ ga:["Maratóin agus ultramharatóin","Parkruns","Cruinneog","Ionaid","Tíortha","Contaetha","Rudaí breise","Mo stair mharatóin","Mo stair Parkrun","Maratóin & ultramharatóin","Parkruns","Tíortha / críocha","Ag lódáil…"],
+ fr:["Marathons et ultras","Parkruns","Globe","Lieux","Pays","Comtés","Extras","Mes marathons","Mes parkruns","Marathons et ultras","Parkruns","Pays / territoires","Chargement…"],
+ de:["Marathons & Ultras","Parkruns","Globus","Orte","Länder","Grafschaften","Extras","Meine Marathons","Meine Parkruns","Marathons und Ultras","Parkruns","Länder / Gebiete","Wird geladen…"],
+ es:["Maratones y ultras","Parkruns","Globo","Lugares","Países","Condados","Extras","Mis maratones","Mis parkruns","Maratones y ultras","Parkruns","Países / territorios","Cargando…"],
+ pt:["Maratonas e ultras","Parkruns","Globo","Locais","Países","Condados","Extras","As minhas maratonas","Os meus parkruns","Maratonas e ultras","Parkruns","Países / territórios","A carregar…"],
+ it:["Maratone e ultra","Parkruns","Globo","Luoghi","Paesi","Contee","Extra","Le mie maratone","I miei parkrun","Maratone e ultra","Parkruns","Paesi / territori","Caricamento…"],
+ nl:["Marathons & ultras","Parkruns","Wereldbol","Locaties","Landen","Counties","Extra’s","Mijn marathons","Mijn parkruns","Marathons en ultras","Parkruns","Landen / gebieden","Laden…"],
+ pl:["Maratony i ultra","Parkruny","Globus","Lokalizacje","Kraje","Hrabstwa","Dodatki","Moje maratony","Moje parkruny","Maratony i ultra","Parkruny","Kraje / terytoria","Ładowanie…"],
+ da:["Maraton og ultra","Parkruns","Globus","Steder","Lande","Grevskaber","Ekstra","Mine maratonløb","Mine parkruns","Maraton og ultra","Parkruns","Lande / territorier","Indlæser…"],
+ sv:["Maraton och ultra","Parkruns","Jordglob","Platser","Länder","Grevskap","Extra","Mina maraton","Mina parkruns","Maraton och ultra","Parkruns","Länder / territorier","Laddar…"],
+ no:["Maraton og ultra","Parkruns","Globus","Steder","Land","Grevskap","Ekstra","Mine maraton","Mine parkruns","Maraton og ultra","Parkruns","Land / territorier","Laster…"],
+ fi:["Maratonit ja ultrat","Parkrunit","Maapallo","Paikat","Maat","Kreivikunnat","Lisät","Maratonhistoriani","Parkrun-historiani","Maratonit ja ultrat","Parkrunit","Maat / alueet","Ladataan…"],
+ 'zh-CN':["马拉松及超马","Parkrun","地球仪","赛事地点","国家","郡","更多","我的马拉松记录","我的 Parkrun 记录","马拉松及超马","Parkrun","国家 / 地区","正在加载…"],
+ 'zh-TW':["馬拉松及超馬","Parkrun","地球儀","賽事地點","國家","郡","更多","我的馬拉松紀錄","我的 Parkrun 紀錄","馬拉松及超馬","Parkrun","國家 / 地區","載入中…"],
+ ja:["マラソン・ウルトラ","Parkrun","地球儀","開催地","国","州・郡","その他","マラソンの記録","Parkrun の記録","マラソン・ウルトラ","Parkrun","国・地域","読み込み中…"],
+ ko:["마라톤 및 울트라","Parkrun","지구본","개최지","국가","카운티","기타","마라톤 기록","Parkrun 기록","마라톤 및 울트라","Parkrun","국가 / 지역","불러오는 중…"],
+ et:["Maratonid ja ultrajooksud","Parkruns","Maailmagloobus","Toimumiskohad","Riigid","Maakonnad","Lisad","Minu maratonid","Minu parkrunid","Maratonid ja ultrajooksud","Parkruns","Riigid / territooriumid","Laadimine…"]
  };
  const groupLabels={"en": ["Maps", "My running journey"], "ga": ["Léarscáileanna", "Mo thuras reatha"], "fr": ["Cartes", "Mon parcours de coureur"], "de": ["Karten", "Meine Laufgeschichte"], "es": ["Mapas", "Mi trayectoria como corredor"], "pt": ["Mapas", "O meu percurso na corrida"], "it": ["Mappe", "Il mio percorso di corsa"], "nl": ["Kaarten", "Mijn hardloopverhaal"], "pl": ["Mapy", "Moja biegowa historia"], "da": ["Kort", "Min løberejse"], "sv": ["Kartor", "Min löparresa"], "no": ["Kart", "Min løpereise"], "fi": ["Kartat", "Juoksumatkani"], "zh-CN": ["地图", "我的跑步历程"], "zh-TW": ["地圖", "我的跑步歷程"], "ja": ["地図", "私のランニングの歩み"], "ko": ["지도", "나의 러닝 여정"], "et": ["Kaardid", "Minu jooksuteekond"]};
  const mapBackLabels={en:'Back to map',ga:'Ar ais chuig an léarscáil',fr:'Retour à la carte',de:'Zur Karte',es:'Volver al mapa',pt:'Voltar ao mapa',it:'Torna alla mappa',nl:'Terug naar kaart',pl:'Wróć do mapy',da:'Tilbage til kort',sv:'Till kartan',no:'Tilbake til kart',fi:'Takaisin kartalle','zh-CN':'返回地图','zh-TW':'返回地圖',ja:'地図に戻る',ko:'지도로 돌아가기',et:'Tagasi kaardile'};

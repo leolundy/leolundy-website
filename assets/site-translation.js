@@ -172,24 +172,24 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
   // machine-translated. These labels preserve the control's purpose and avoid
   // literal mistranslations (for example German Speisekarte for site Menu).
   const interfaceLabels = {
-    en: ['Menu','Marathons & Ultras','A–Z challenges','Reset view','Ireland','Britain','Europe','Worldwide','Parkruns & Challenges','Challenges'],
-    ga: ['Roghchlár','Maratóin agus ultraí','Dúshláin A–Z','Athshocraigh an radharc','Éire','An Bhreatain','An Eoraip','Ar fud an domhain','Parkruns agus dúshláin','Dúshláin'],
-    fr: ['Menu','Marathons et ultras','Défis A–Z','Réinitialiser','Irlande','Grande-Bretagne','Europe','Monde','Parkruns et défis','Défis'],
-    de: ['Menü','Marathons & Ultras','A–Z-Challenges','Zurücksetzen','Irland','Großbritannien','Europa','Weltweit','Parkruns & Challenges','Challenges'],
-    es: ['Menú','Maratones y ultras','Retos A–Z','Restablecer vista','Irlanda','Gran Bretaña','Europa','Mundo','Parkruns y retos','Retos'],
-    pt: ['Menu','Maratonas e ultras','Desafios A–Z','Repor vista','Irlanda','Grã-Bretanha','Europa','Mundo','Parkruns e desafios','Desafios'],
-    it: ['Menu','Maratone e ultra','Sfide A–Z','Ripristina vista','Irlanda','Gran Bretagna','Europa','Mondo','Parkruns e sfide','Sfide'],
-    nl: ['Menu','Marathons & ultralopen','A–Z-uitdagingen','Weergave herstellen','Ierland','Groot-Brittannië','Europa','Wereldwijd','Parkruns & uitdagingen','Uitdagingen'],
-    pl: ['Menu','Maratony i ultramaratony','Wyzwania A–Z','Przywróć widok','Irlandia','Wielka Brytania','Europa','Świat','Parkruns i wyzwania','Wyzwania'],
-    da: ['Menu','Maraton og ultraløb','A–Z-udfordringer','Nulstil visning','Irland','Storbritannien','Europa','Hele verden','Parkruns og udfordringer','Udfordringer'],
-    sv: ['Meny','Maraton och ultralopp','A–Z-utmaningar','Återställ vy','Irland','Storbritannien','Europa','Hela världen','Parkruns och utmaningar','Utmaningar'],
-    no: ['Meny','Maraton og ultraløp','A–Z-utfordringer','Tilbakestill visning','Irland','Storbritannia','Europa','Hele verden','Parkruns og utfordringer','Utfordringer'],
-    fi: ['Valikko','Maratonit ja ultrat','A–Z-haasteet','Palauta näkymä','Irlanti','Britannia','Eurooppa','Maailma','Parkruns ja haasteet','Haasteet'],
-    'zh-CN': ['菜单','马拉松与超马','A–Z 挑战','重置视图','爱尔兰','英国','欧洲','全球','Parkruns 与挑战','挑战'],
-    'zh-TW': ['選單','馬拉松與超馬','A–Z 挑戰','重設檢視','愛爾蘭','英國','歐洲','全球','Parkruns 與挑戰','挑戰'],
-    ja: ['メニュー','マラソン・ウルトラ','A–Z チャレンジ','表示を戻す','アイルランド','英国','ヨーロッパ','世界','Parkruns とチャレンジ','チャレンジ'],
-    ko: ['메뉴','마라톤 및 울트라','A–Z 챌린지','보기 초기화','아일랜드','영국','유럽','전 세계','Parkruns 및 챌린지','챌린지'],
-    et:['Menüü','Maratonid ja ultrajooksud','A–Z väljakutsed','Taasta vaade','Iirimaa','Suurbritannia','Euroopa','Kogu maailm','Parkruns ja väljakutsed','Väljakutsed']
+    en: ["Menu","Marathons & Ultras","A–Z challenges","Reset view","Ireland","Britain","Europe","Worldwide","Parkruns & Challenges","Extras"],
+    ga: ["Roghchlár","Maratóin agus ultraí","Dúshláin A–Z","Athshocraigh an radharc","Éire","An Bhreatain","An Eoraip","Ar fud an domhain","Parkruns agus dúshláin","Rudaí breise"],
+    fr: ["Menu","Marathons et ultras","Défis A–Z","Réinitialiser","Irlande","Grande-Bretagne","Europe","Monde","Parkruns et défis","Extras"],
+    de: ["Menü","Marathons & Ultras","A–Z-Challenges","Zurücksetzen","Irland","Großbritannien","Europa","Weltweit","Parkruns & Challenges","Extras"],
+    es: ["Menú","Maratones y ultras","Retos A–Z","Restablecer vista","Irlanda","Gran Bretaña","Europa","Mundo","Parkruns y retos","Extras"],
+    pt: ["Menu","Maratonas e ultras","Desafios A–Z","Repor vista","Irlanda","Grã-Bretanha","Europa","Mundo","Parkruns e desafios","Extras"],
+    it: ["Menu","Maratone e ultra","Sfide A–Z","Ripristina vista","Irlanda","Gran Bretagna","Europa","Mondo","Parkruns e sfide","Extra"],
+    nl: ["Menu","Marathons & ultralopen","A–Z-uitdagingen","Weergave herstellen","Ierland","Groot-Brittannië","Europa","Wereldwijd","Parkruns & uitdagingen","Extra’s"],
+    pl: ["Menu","Maratony i ultramaratony","Wyzwania A–Z","Przywróć widok","Irlandia","Wielka Brytania","Europa","Świat","Parkruns i wyzwania","Dodatki"],
+    da: ["Menu","Maraton og ultraløb","A–Z-udfordringer","Nulstil visning","Irland","Storbritannien","Europa","Hele verden","Parkruns og udfordringer","Ekstra"],
+    sv: ["Meny","Maraton och ultralopp","A–Z-utmaningar","Återställ vy","Irland","Storbritannien","Europa","Hela världen","Parkruns och utmaningar","Extra"],
+    no: ["Meny","Maraton og ultraløp","A–Z-utfordringer","Tilbakestill visning","Irland","Storbritannia","Europa","Hele verden","Parkruns og utfordringer","Ekstra"],
+    fi: ["Valikko","Maratonit ja ultrat","A–Z-haasteet","Palauta näkymä","Irlanti","Britannia","Eurooppa","Maailma","Parkruns ja haasteet","Lisät"],
+    'zh-CN': ["菜单","马拉松与超马","A–Z 挑战","重置视图","爱尔兰","英国","欧洲","全球","Parkruns 与挑战","更多"],
+    'zh-TW': ["選單","馬拉松與超馬","A–Z 挑戰","重設檢視","愛爾蘭","英國","歐洲","全球","Parkruns 與挑戰","更多"],
+    ja: ["メニュー","マラソン・ウルトラ","A–Z チャレンジ","表示を戻す","アイルランド","英国","ヨーロッパ","世界","Parkruns とチャレンジ","その他"],
+    ko: ["메뉴","마라톤 및 울트라","A–Z 챌린지","보기 초기화","아일랜드","영국","유럽","전 세계","Parkruns 및 챌린지","기타"],
+    et:["Menüü","Maratonid ja ultrajooksud","A–Z väljakutsed","Taasta vaade","Iirimaa","Suurbritannia","Euroopa","Kogu maailm","Parkruns ja väljakutsed","Lisad"]
   };
   // Controlled localization for ambiguous controls and rules whose meaning
   // depends on exact English words or letter patterns. Never send these strings
@@ -338,8 +338,41 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
     }
     document.querySelectorAll('[data-ll-hub-title],[data-ll-book-title]').forEach(el=>{keepText(el);el.textContent=el.hasAttribute('data-ll-hub-title')?(hubLabels[lang]||hubLabels.en):labels[2];});
   }
+  // Shared brand: localize the complete phrase while keeping the two-tone span.
+  const brandLabels = {
+    en:['Running & ','Research'],
+    ga:['Rith agus ','taighde'],
+    fr:['Course à pied et ','recherche'],
+    de:['Laufen & ','Forschung'],
+    es:['Carrera a pie e ','investigación'],
+    pt:['Corrida e ','investigação'],
+    it:['Corsa e ','ricerca'],
+    nl:['Hardlopen & ','onderzoek'],
+    pl:['Bieganie i ','badania'],
+    da:['Løb og ','forskning'],
+    sv:['Löpning och ','forskning'],
+    no:['Løping og ','forskning'],
+    fi:['Juoksu ja ','tutkimus'],
+    et:['Jooksmine ja ','teadustöö'],
+    'zh-CN':['跑步与','研究'],
+    'zh-TW':['跑步與','研究'],
+    ja:['ランニングと','研究'],
+    ko:['달리기와 ','연구']
+  };
+  function localizeBrand(lang) {
+    const labels=brandLabels[lang]||brandLabels.en;
+    const accent=brand.querySelector('span');
+    const prefix=brand.firstChild;
+    if (!accent||!prefix||prefix.nodeType!==3) return;
+    keepText(brand);
+    brand.classList.add('ll-running-research-brand');
+    if(prefix.nodeValue!==labels[0]) prefix.nodeValue=labels[0];
+    if(accent.textContent!==labels[1]) accent.textContent=labels[1];
+    brand.setAttribute('aria-label',labels.join('')+' — '+(navigationLabels[lang]||navigationLabels.en)[0]);
+  }
   function localizeInterface(lang) {
     localizeNavigation(lang);
+    localizeBrand(lang);
     const labels = interfaceLabels[lang] || interfaceLabels.en;
     function setText(el, value) {
       if (!el) return;

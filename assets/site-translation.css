@@ -232,3 +232,11 @@
 .ll-page-back-row{padding-top:10px;padding-bottom:0}
 html.book-views-ready:not([data-book-view=overview]) #main>.ll-page-back-row{display:none!important}
 @media(max-width:600px){.ll-page-back{font-size:12px;min-height:30px;padding:5px 8px;margin-bottom:5px}.ll-page-back-row{padding-top:7px}}
+
+/* Compact localized brand. Leave enough room for the language and menu controls. */
+.ll-running-research-brand { min-width:0; white-space:normal!important; overflow-wrap:anywhere; line-height:1.2!important; letter-spacing:.015em!important; }
+@media(max-width:900px) {
+  :is(.ll-bar,.header .nav):not(.ll-translation-desktop) > .ll-running-research-brand {
+    max-width:calc(100% - 150px); flex:0 1 auto;
+  }
+}
