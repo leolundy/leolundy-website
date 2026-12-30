@@ -146,7 +146,7 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
     et:['Peata pöörlemine','Jätka pöörlemist'],
   };
   const rotation = document.querySelector('#earth') && document.querySelector('#rotation');
-  let displayLanguage = 'en';
+  let displayLanguage = desiredLanguage;
   let rotating = rotation ? rotation.textContent.trim() !== 'Resume rotation' : false;
   function localizeRotation() {
     if (!rotation) return;
@@ -172,24 +172,24 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
   // machine-translated. These labels preserve the control's purpose and avoid
   // literal mistranslations (for example German Speisekarte for site Menu).
   const interfaceLabels = {
-    en: ["Menu","Marathons & Ultras","A–Z challenges","Reset view","Ireland","Britain","Europe","Worldwide","Parkruns & Challenges","Extras"],
-    ga: ["Roghchlár","Maratóin agus ultraí","Dúshláin A–Z","Athshocraigh an radharc","Éire","An Bhreatain","An Eoraip","Ar fud an domhain","Parkruns agus dúshláin","Rudaí breise"],
-    fr: ["Menu","Marathons et ultras","Défis A–Z","Réinitialiser","Irlande","Grande-Bretagne","Europe","Monde","Parkruns et défis","Extras"],
-    de: ["Menü","Marathons & Ultras","A–Z-Challenges","Zurücksetzen","Irland","Großbritannien","Europa","Weltweit","Parkruns & Challenges","Extras"],
-    es: ["Menú","Maratones y ultras","Retos A–Z","Restablecer vista","Irlanda","Gran Bretaña","Europa","Mundo","Parkruns y retos","Extras"],
-    pt: ["Menu","Maratonas e ultras","Desafios A–Z","Repor vista","Irlanda","Grã-Bretanha","Europa","Mundo","Parkruns e desafios","Extras"],
-    it: ["Menu","Maratone e ultra","Sfide A–Z","Ripristina vista","Irlanda","Gran Bretagna","Europa","Mondo","Parkruns e sfide","Extra"],
-    nl: ["Menu","Marathons & ultralopen","A–Z-uitdagingen","Weergave herstellen","Ierland","Groot-Brittannië","Europa","Wereldwijd","Parkruns & uitdagingen","Extra’s"],
-    pl: ["Menu","Maratony i ultramaratony","Wyzwania A–Z","Przywróć widok","Irlandia","Wielka Brytania","Europa","Świat","Parkruns i wyzwania","Dodatki"],
-    da: ["Menu","Maraton og ultraløb","A–Z-udfordringer","Nulstil visning","Irland","Storbritannien","Europa","Hele verden","Parkruns og udfordringer","Ekstra"],
-    sv: ["Meny","Maraton och ultralopp","A–Z-utmaningar","Återställ vy","Irland","Storbritannien","Europa","Hela världen","Parkruns och utmaningar","Extra"],
-    no: ["Meny","Maraton og ultraløp","A–Z-utfordringer","Tilbakestill visning","Irland","Storbritannia","Europa","Hele verden","Parkruns og utfordringer","Ekstra"],
-    fi: ["Valikko","Maratonit ja ultrat","A–Z-haasteet","Palauta näkymä","Irlanti","Britannia","Eurooppa","Maailma","Parkruns ja haasteet","Lisät"],
-    'zh-CN': ["菜单","马拉松与超马","A–Z 挑战","重置视图","爱尔兰","英国","欧洲","全球","Parkruns 与挑战","更多"],
-    'zh-TW': ["選單","馬拉松與超馬","A–Z 挑戰","重設檢視","愛爾蘭","英國","歐洲","全球","Parkruns 與挑戰","更多"],
-    ja: ["メニュー","マラソン・ウルトラ","A–Z チャレンジ","表示を戻す","アイルランド","英国","ヨーロッパ","世界","Parkruns とチャレンジ","その他"],
-    ko: ["메뉴","마라톤 및 울트라","A–Z 챌린지","보기 초기화","아일랜드","영국","유럽","전 세계","Parkruns 및 챌린지","기타"],
-    et:["Menüü","Maratonid ja ultrajooksud","A–Z väljakutsed","Taasta vaade","Iirimaa","Suurbritannia","Euroopa","Kogu maailm","Parkruns ja väljakutsed","Lisad"]
+    en: ["Menu","Marathons & Ultras","A–Z challenges","Reset view","Ireland","Britain","Europe","Worldwide","Parkruns","Extras"],
+    ga: ["Roghchlár","Maratóin agus ultraí","Dúshláin A–Z","Athshocraigh an radharc","Éire","An Bhreatain","An Eoraip","Ar fud an domhain","Parkruns","Rudaí breise"],
+    fr: ["Menu","Marathons et ultras","Défis A–Z","Réinitialiser","Irlande","Grande-Bretagne","Europe","Monde","Parkruns","Extras"],
+    de: ["Menü","Marathons & Ultras","A–Z-Challenges","Zurücksetzen","Irland","Großbritannien","Europa","Weltweit","Parkruns","Extras"],
+    es: ["Menú","Maratones y ultras","Retos A–Z","Restablecer vista","Irlanda","Gran Bretaña","Europa","Mundo","Parkruns","Extras"],
+    pt: ["Menu","Maratonas e ultras","Desafios A–Z","Repor vista","Irlanda","Grã-Bretanha","Europa","Mundo","Parkruns","Extras"],
+    it: ["Menu","Maratone e ultra","Sfide A–Z","Ripristina vista","Irlanda","Gran Bretagna","Europa","Mondo","Parkruns","Extra"],
+    nl: ["Menu","Marathons & ultralopen","A–Z-uitdagingen","Weergave herstellen","Ierland","Groot-Brittannië","Europa","Wereldwijd","Parkruns","Extra’s"],
+    pl: ["Menu","Maratony i ultramaratony","Wyzwania A–Z","Przywróć widok","Irlandia","Wielka Brytania","Europa","Świat","Parkruny","Dodatki"],
+    da: ["Menu","Maraton og ultraløb","A–Z-udfordringer","Nulstil visning","Irland","Storbritannien","Europa","Hele verden","Parkruns","Ekstra"],
+    sv: ["Meny","Maraton och ultralopp","A–Z-utmaningar","Återställ vy","Irland","Storbritannien","Europa","Hela världen","Parkruns","Extra"],
+    no: ["Meny","Maraton og ultraløp","A–Z-utfordringer","Tilbakestill visning","Irland","Storbritannia","Europa","Hele verden","Parkruns","Ekstra"],
+    fi: ["Valikko","Maratonit ja ultrat","A–Z-haasteet","Palauta näkymä","Irlanti","Britannia","Eurooppa","Maailma","Parkrunit","Lisät"],
+    'zh-CN': ["菜单","马拉松与超马","A–Z 挑战","重置视图","爱尔兰","英国","欧洲","全球","Parkrun","更多"],
+    'zh-TW': ["選單","馬拉松與超馬","A–Z 挑戰","重設檢視","愛爾蘭","英國","歐洲","全球","Parkrun","更多"],
+    ja: ["メニュー","マラソン・ウルトラ","A–Z チャレンジ","表示を戻す","アイルランド","英国","ヨーロッパ","世界","Parkrun","その他"],
+    ko: ["메뉴","마라톤 및 울트라","A–Z 챌린지","보기 초기화","아일랜드","영국","유럽","전 세계","Parkrun","기타"],
+    et: ["Menüü","Maratonid ja ultrajooksud","A–Z väljakutsed","Taasta vaade","Iirimaa","Suurbritannia","Euroopa","Kogu maailm","Parkruns","Lisad"]
   };
   // Controlled localization for ambiguous controls and rules whose meaning
   // depends on exact English words or letter patterns. Never send these strings
@@ -319,7 +319,6 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
     et:['Avaleht','Teadustöö','Raamat','Maratonid','Parkruns','Kontakt','Teadustöö ülevaade']
   };
   const hubLabels={"en": "Research Hub", "ga": "Mol Taighde", "fr": "Pôle de recherche", "de": "Forschungsportal", "es": "Centro de investigación", "pt": "Centro de investigação", "it": "Hub di ricerca", "nl": "Onderzoeksportaal", "pl": "Centrum badawcze", "da": "Forskningsportal", "sv": "Forskningsportal", "no": "Forskningsportal", "fi": "Tutkimusportaali", "zh-CN": "研究中心", "zh-TW": "研究中心", "ja": "研究ハブ", "ko": "연구 허브", "et": "Teadustöö keskus"};
-  const journeyLabels={"en": "My running journey", "ga": "Mo thuras reatha", "fr": "Mon parcours de coureur", "de": "Meine Laufgeschichte", "es": "Mi trayectoria como corredor", "pt": "O meu percurso na corrida", "it": "Il mio percorso di corsa", "nl": "Mijn hardloopverhaal", "pl": "Moja biegowa historia", "da": "Min løberejse", "sv": "Min löparresa", "no": "Min løpereise", "fi": "Juoksumatkani", "zh-CN": "我的跑步历程", "zh-TW": "我的跑步歷程", "ja": "私のランニングの歩み", "ko": "나의 러닝 여정", "et": "Minu jooksuteekond"};
   const backLabels={en:'Back',ga:'Siar',fr:'Retour',de:'Zurück',es:'Volver',pt:'Voltar',it:'Indietro',nl:'Terug',pl:'Wstecz',da:'Tilbage',sv:'Tillbaka',no:'Tilbake',fi:'Takaisin','zh-CN':'返回','zh-TW':'返回',ja:'戻る',ko:'뒤로',et:'Tagasi'};
   const navKeys=navigationLabels.en;
   const navItems=[...document.querySelectorAll('nav a')].map(el=>{const home=el.classList.contains('ll-home-icon')||el.textContent.trim()==='Home';const hub=el.textContent.trim()==='Research Hub';return {el,key:home?0:hub?1:navKeys.indexOf(el.textContent.trim()),home,hub}}).filter(x=>x.key>=0);
@@ -333,7 +332,7 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
           el.classList.add('ll-home-icon');
           el.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>';
         }
-        el.setAttribute('aria-label',labels[key]+' — '+(journeyLabels[lang]||journeyLabels.en));el.title=journeyLabels[lang]||journeyLabels.en;
+        el.setAttribute('aria-label',labels[0]);el.title=labels[0];
       } else {const label=hub?(hubLabels[lang]||hubLabels.en):labels[key];if(el.textContent!==label)el.textContent=label;}
     }
     document.querySelectorAll('[data-ll-hub-title],[data-ll-book-title]').forEach(el=>{keepText(el);el.textContent=el.hasAttribute('data-ll-hub-title')?(hubLabels[lang]||hubLabels.en):labels[2];});
@@ -383,7 +382,7 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
     setText(mobile.querySelector('summary'), labels[0]);
     setText(document.querySelector('.worldNavTitle > b'),labels[1]);
     setText(document.querySelector('.worldNavTitle > .ll-az-jump'),labels[2]+' ↓');
-    for (const el of document.querySelectorAll('#resetView:not(.explorer-globe-return), #resetViewMobile')) {
+    for (const el of document.querySelectorAll('#resetView:not(.explorer-globe-return):not(.ll-visual-tool), #resetViewMobile')) {
       setText(el,'↺ '+labels[3]);
       el.setAttribute('aria-label',lang==='en'?'Reset to normal marathon map':labels[3]);
     }
@@ -394,8 +393,9 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
     }
     setText(document.querySelector('.pr-heading-label')||document.querySelector('.pr-map-heading > b'),labels[8]);
     setText(document.querySelector('#prChallengesJump'),labels[9]+' ↓');
+    setText(document.querySelector('[data-ll-extras-heading]'),labels[9]);
     const prReset = document.querySelector('#pr-map-reset');
-    if (prReset&&!prReset.classList.contains('explorer-globe-return')) {
+    if (prReset&&!prReset.classList.contains('explorer-globe-return')&&!prReset.classList.contains('ll-visual-tool')) {
       setText(prReset.querySelector('.pr-reset-label'),labels[3]);
       prReset.setAttribute('translate','no');
       prReset.classList.add('notranslate');
@@ -407,7 +407,7 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
     document.documentElement.dataset.llLanguage=lang;
     localizeControlled(lang);
   }
-  localizeInterface('en');
+  localizeInterface(desiredLanguage);
 
   // Permanent site-wide translation rule: proper names, named challenges,
   // identity codes and exact recorded results must retain their original spelling.
@@ -783,6 +783,8 @@ window.llLocalePacks = [{"id":"research-team","root":"main .team-lead","language
     else if(desiredLanguage!=='en')loadWidget();
     else languageLabel('en');
   });
-  // Show the original English while a new translation is loading.
+  // Localize the navigation and controlled interface from the saved preference immediately.
+  // Ordinary page prose can remain in its English source until the provider finishes.
+  languageLabel(desiredLanguage);
   if (desiredLanguage !== 'en') loadWidget();
 })();
