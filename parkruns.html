@@ -1527,7 +1527,7 @@ window.initParkrunMap=function(history){
    const journeyTile=section.querySelector('.stat-total[data-stat="total"]');
    const journeyCounter=journeyTile.querySelector('b');
    const journeyRows=()=>venues.flatMap(v=>v.runs.map(r=>({id:Number(r.personal),date:LLMarathonJourney.isoDate(r.date),venue:v.name,country:v.country,lat:v.geo?.lat,lon:v.geo?.lon}))).filter(r=>r.date);
-   let journeyLayer=null,journeyMarkers=new Map(),journeyShown=0,journeyPrior=null,lastJourneyMove=0;
+   let journeyLayer=null,journeyMarkers=new Map(),journeyShown=0,journeyPrior=null;
    const goldIcon=n=>{const size=Math.min(39,Math.max(14,14+Math.log2(n)*5));return L.divIcon({className:'ll-journey-icon',html:'<div class="ll-journey-dot">'+(n>1?n:'')+'</div>',iconSize:[size,size],iconAnchor:[size/2,size/2]});};
    function syncJourneyTile(){
     const enabled=document.documentElement.dataset.explorerView==='map';
@@ -1537,12 +1537,12 @@ window.initParkrunMap=function(history){
    }
    const parkJourney=LLMarathonJourney.create({surface:section.querySelector('.pr-dashboard'),tile:journeyTile,getRows:journeyRows,
     onStart(){
-     journeyPrior={center:map.getCenter(),zoom:map.getZoom(),region:currentPreset,countries:explorerCountries.active};lastJourneyMove=0;
+     journeyPrior={center:map.getCenter(),zoom:map.getZoom(),region:currentPreset,countries:explorerCountries.active};
      closeDrawer();closeLegend();explorerCountries.hide();if(map.hasLayer(cluster))map.removeLayer(cluster);markPreset(null);map.stop();
      journeyMarkers.clear();journeyShown=0;
      journeyLayer=L.markerClusterGroup({maxClusterRadius:28,showCoverageOnHover:false,iconCreateFunction:g=>goldIcon(g.getAllChildMarkers().reduce((a,m)=>a+m.options.eventCount,0))}).addTo(map);
     },
-    onFrame(rows,event,{seek,latestNew,final}){
+    onFrame(rows,event,{seek,regionChanged,transitionMs}){
      if(seek||rows.length<journeyShown){journeyLayer.clearLayers();journeyMarkers.clear();journeyShown=0;}
      for(const e of rows.slice(journeyShown)){
       if(!Number.isFinite(e.lat)||!Number.isFinite(e.lon))continue;
@@ -1552,19 +1552,7 @@ window.initParkrunMap=function(history){
       else{marker=L.marker([e.lat,e.lon],{icon:goldIcon(1),eventCount:1,keyboard:false,interactive:false});journeyMarkers.set(key,marker);journeyLayer.addLayer(marker);}
      }
      journeyShown=rows.length;journeyLayer.refreshClusters();journeyCounter.textContent=rows.length;
-     const target=seek?event:latestNew||event,now=performance.now();
-     if(final&&!seek){focusPreset('world',true);lastJourneyMove=now;}
-     else if(target&&Number.isFinite(target.lat)&&Number.isFinite(target.lon)&&(seek||now-lastJourneyMove>850)){
-      if(seek||!map.getBounds().pad(-.15).contains([target.lat,target.lon])){
-       map.stop();const isles=target.lat>49&&target.lat<60&&target.lon>-12&&target.lon<3;
-       const europe=target.lat>33&&target.lat<72&&target.lon>-13&&target.lon<36;
-       if(seek&&rows.length===1)map.setView([target.lat,target.lon],6,{animate:false});
-       else if(isles)focusPreset('home',false);
-       else if(europe)focusPreset('europe',false);
-       else map.setView([target.lat,target.lon],4,{animate:false});
-       lastJourneyMove=now;
-      }
-     }
+     if(regionChanged)LLMarathonJourney.focusMap(map,event,markPreset,'home',transitionMs);
     },
     onClose(){
      if(journeyLayer)map.removeLayer(journeyLayer);journeyLayer=null;journeyMarkers.clear();map.stop();

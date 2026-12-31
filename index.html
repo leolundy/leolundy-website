@@ -313,7 +313,7 @@ ov.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId)){let old=ptrs.get
 ov.addEventListener('pointerdown',e=>{if(!ptrs.size){wasDrag=false;pinchToVenues=false;}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});ov.setPointerCapture(e.pointerId);});ov.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(!ptrs.size&&pinchToVenues){pinchToVenues=false;enterVenuesIfClose();return;}if(!wasDrag&&!ptrs.size){if(e.pointerType==='touch'){const now=performance.now();if(lastTouch&&now-lastTouch<350&&Math.hypot(e.clientX-lastTouchX,e.clientY-lastTouchY)<30){lastTouch=0;zoomAt(e.clientX,e.clientY);return;}lastTouch=now;lastTouchX=e.clientX;lastTouchY=e.clientY;}let p=hit(e);if(p){stopIntro();auto=false;rotationUI();show(p,true);}else hide();}});ov.addEventListener('pointercancel',e=>ptrs.delete(e.pointerId));ov.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015));},{passive:false});ov.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Escape'].includes(e.key)){e.preventDefault();if(e.key==='Escape'){hide();return;}if(['+','=','-'].includes(e.key)){zoom(e.key==='-'?1/1.3:1.3);return;}manual();cam.lon=norm(cam.lon+({ArrowLeft:-6,ArrowRight:6}[e.key]||0)/cam.z);cam.lat=clamp(cam.lat+({ArrowUp:6,ArrowDown:-6}[e.key]||0)/cam.z,-85,85);dirty=true;}});
 $('globe').addEventListener('pointerleave',()=>{if(!pinned&&!ptrs.size)hide();});
 function animate(t){if(suspended){previous=t;requestAnimationFrame(animate);return;}let dt=Math.min((t-previous)/1000,.05);previous=t;if(ready&&!introStart)introStart=t;if(opening&&ready){const ms=t-introStart;alpha=clamp(ms/1600,0,1);dirty=true;if(ms>3000&&!move){setView('world');shift(views.world,3500);opening=false;alpha=1;}}
-if(move){const p=clamp((t-move.start)/Math.max(1,move.duration),0,1),s=p*p*(3-2*p);cam.lat=move.from.lat+(move.to.lat-move.from.lat)*s;cam.lon=norm(move.from.lon+norm(move.to.lon-move.from.lon)*s);cam.z=move.from.z*Math.pow(move.to.z/move.from.z,s);dirty=true;if(p===1){const enter=move.enterVenues;move=null;if(enter)enterVenuesIfClose();}}else if(auto&&!opening&&!hover&&!ptrs.size){cam.lon=norm(cam.lon+dt*3.4);dirty=true;}if(dirty)render();requestAnimationFrame(animate);}
+if(move){const p=clamp((t-move.start)/Math.max(1,move.duration),0,1),s=p*p*(3-2*p);cam.lat=move.from.lat+(move.to.lat-move.from.lat)*s;cam.lon=norm(move.from.lon+norm(move.to.lon-move.from.lon)*s);if(move.journeyWorld){const worldZoom=Math.min(1.05,move.from.z,move.to.z);if(s<.5)cam.z=move.from.z*Math.pow(worldZoom/move.from.z,s*2);else cam.z=worldZoom*Math.pow(move.to.z/worldZoom,(s-.5)*2);}else cam.z=move.from.z*Math.pow(move.to.z/move.from.z,s);dirty=true;if(p===1){const enter=move.enterVenues;move=null;if(enter)enterVenuesIfClose();}}else if(auto&&!opening&&!hover&&!ptrs.size){cam.lon=norm(cam.lon+dt*3.4);dirty=true;}if(dirty)render();requestAnimationFrame(animate);}
 rotationUI();recalc();requestAnimationFrame(animate);
 window.LLGlobe={
  capture(){return {...cam,region:selected};},
@@ -326,23 +326,19 @@ window.LLGlobe={
  activate(c){suspended=false;resize();hide();if(c){stopIntro();auto=false;rotationUI();const k=c.region==='isles'?'home':c.region;if(views[k]){setView(k);shift(views[k],650);}else{setView('manual');const z=Number.isFinite(c.z)?c.z:Number.isFinite(c.zoom)?(256*Math.pow(2,c.zoom))/(Math.max(200,H)*.46*2*Math.PI*Math.max(.2,Math.cos(c.lat*rad))):cam.z;shift({lat:clamp(c.lat??cam.lat,-85,85),lon:c.lon??cam.lon,z:clamp(z,.75,18)},650);}}dirty=true;}
 };
 
-let journeyCamera=null,lastJourneyMove=0;
+let journeyCamera=null;
 window.LLGlobeJourney=LLMarathonJourney.create({
  surface:document.querySelector('#globe-panel .stage'),tile:$('journey-events-shortcut'),getRows:()=>activity==='parkruns'?parkData:marathonData,
- onStart(){journeyCamera={...cam,region:selected,auto};lastJourneyMove=0;manual();hide();},
- onFrame(rows,event,{seek,latestNew,final}){
+ onStart(){journeyCamera={...cam,region:selected,auto};manual();hide();},
+ onFrame(rows,event,{regionChanged,acrossOcean,transitionMs}){
   filtered=rows.filter(e=>Number.isFinite(e.lat)&&Number.isFinite(e.lon));$('journey-events').textContent=rows.length;dirty=true;
-  const target=seek?event:latestNew||event,now=performance.now();
-  if(final&&!seek){shift(views.world,1000);lastJourneyMove=now;}
-  else if(target&&Number.isFinite(target.lat)&&Number.isFinite(target.lon)&&(seek||now-lastJourneyMove>850)){
-   auto=false;rotationUI();const distant=seek||dot(vector(target.lat,target.lon),vector(cam.lat,cam.lon))<.97||(cam.z>3&&!(target.lat>49&&target.lat<60&&target.lon>-12&&target.lon<3));
-   if(distant||seek){
-    const isles=target.lat>49&&target.lat<60&&target.lon>-12&&target.lon<3;
-    const europe=target.lat>33&&target.lat<72&&target.lon>-13&&target.lon<36;
-    const next=seek&&rows.length===1?{lat:target.lat,lon:target.lon,z:5}:isles&&!rows.some(e=>e.lat<49||e.lat>60||e.lon< -12||e.lon>3)?{lat:54,lon:-4,z:5}:europe?views.europe:{lat:target.lat,lon:target.lon,z:2};
-    shift(next,seek&&rows.length===1?350:850);lastJourneyMove=now;
-   }
-  }
+  if(!regionChanged)return;
+  const config=LLMarathonJourney.regionView(event);if(!config)return;
+  auto=false;rotationUI();hide();
+  if(config.key==='home'||config.key==='europe')setView(config.key);
+  else{setView('manual');$('viewlabel').textContent=config.label;}
+  shift(config.globe,transitionMs);
+  if(move&&acrossOcean)move.journeyWorld=true;
  },
  onClose(){recalc();hide();if(journeyCamera){stopIntro();setView(journeyCamera.region);auto=journeyCamera.auto;rotationUI();shift({lat:journeyCamera.lat,lon:journeyCamera.lon,z:journeyCamera.z},500);}}
 });
