@@ -61,7 +61,7 @@
    const challengeButton=document.querySelector('[data-explorer-view=challenges]');
    if(view==='challenges'){const label=mapBackLabels[language]||mapBackLabels.en;challengeButton.textContent='← '+label;challengeButton.setAttribute('aria-label',label);challengeButton.removeAttribute('aria-pressed');challengeButton.dataset.returnToMap='true';}
    else{challengeButton.textContent=s[6];challengeButton.removeAttribute('aria-label');challengeButton.setAttribute('aria-pressed','false');delete challengeButton.dataset.returnToMap;}
-   $('journey-heading').textContent=s[activity==='marathons'?7:8];$('journey-count-label').textContent=completedLabels[language]||completedLabels.en;$('journey-country-label').textContent=s[11];$('journey-events-shortcut').title=window.LLMarathonJourney.label();$('journey-events-shortcut').classList.add('ll-journey-trigger');$('journey-events-shortcut').setAttribute('aria-label',window.LLMarathonJourney.label());$('journey-country-shortcut').title=s[11]+' — '+s[3];$('journey-county-shortcut').title='GB & I '+s[5];
+   $('journey-heading').textContent=s[activity==='marathons'?7:8];$('journey-count-label').textContent=completedLabels[language]||completedLabels.en;$('journey-country-label').textContent=s[11];$('journey-events-shortcut').title=s[3];$('journey-country-shortcut').title=s[11]+' — '+s[3];$('journey-county-shortcut').title='GB & I '+s[5];
    if(globeTools){setTool(globeTools[0],0,language);setTool(globeTools[1],2,language);setTool(globeTools[2],expanded?4:3,language);}
    Object.values(frames).forEach(f=>f.contentWindow?.postMessage({type:'ll-explorer-language',lang:language},'*'));
  }
@@ -126,7 +126,6 @@
  function finishTransition(r){if(r!==revision)return;visual.classList.remove('switching');if(view!=='globe')globe.hidden=true;}
  function show(a,v,{push=true,camera,scroll=false}={}){
   if(!['marathons','parkruns'].includes(a))a='marathons';if(!validViews.has(v))v='map';if(a==='parkruns'&&v==='counties')v='map';
-  if(a!==activity||v!==view){window.LLGlobeJourney?.exit();Object.values(frames).forEach(frame=>post(frame,{type:'ll-journey-exit'}));}
   const previousActivity=activity,previousView=view,r=++revision; clearTimeout(timer);clearTimeout(loadTimer);
   if(previousView!=='challenges'){lastMaps[previousActivity]={view:previousView,camera:previousView==='globe'?window.LLGlobe?.capture():cameras[previousActivity]};}
   if(previousView==='globe' && previousActivity===a && v!=='globe'){
@@ -170,7 +169,7 @@
   }
  });
  window.addEventListener('ll:globe-detail',e=>{if(view==='globe'&&e.detail?.camera)show(activity,'map',{camera:e.detail.camera});});
- $('journey-events-shortcut').addEventListener('click',()=>window.LLGlobeJourney.open());
+ $('journey-events-shortcut').addEventListener('click',()=>show(activity,'map',{camera:window.LLGlobe?.capture()}));
  $('journey-country-shortcut').addEventListener('click',()=>{
    const a=activity,r=revision,from=window.LLGlobe?.capture();
    if(reduced||!from||Math.abs(from.z-1)<.05||!window.LLGlobe?.zoomToWorld){show(a,'map',{camera:{region:'world'}});return;}
