@@ -98,6 +98,7 @@
    createTool(3,language,()=>setExpanded(!expanded))
  ];
  globeToolGroup.append(...globeTools);$('globe').append(globeToolGroup);
+ $('globe-fallback-map')?.addEventListener('click',()=>show(activity,'map'));
  const scrollToWorkspace=()=>document.querySelector('.explorer-header').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
 
  function route(a,v){return a==='marathons'&&v==='globe'?'#home':'#'+a+(v==='map'?'':'/'+v)}
