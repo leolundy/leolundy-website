@@ -1,0 +1,72 @@
+name: Check TARA thesis availability
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tara-status
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the actual thesis record
+        env:
+          STATUS_PATH: ${{ runner.temp }}/tara-status.json
+        run: |
+          python3 - <<'PY'
+          import datetime, html, json, os, re, urllib.request, urllib.parse
+          HANDLE = 'https://hdl.handle.net/2262/113503'
+          def get(url):
+              request = urllib.request.Request(url, headers={'User-Agent':'LeoLundy-Thesis-Availability/1.0','Accept':'text/html,application/json'})
+              with urllib.request.urlopen(request, timeout=18) as response:
+                  if response.status != 200:
+                      raise ValueError('Unexpected status')
+                  final = urllib.parse.urlsplit(response.geturl())
+                  if final.scheme != 'https' or not (final.hostname == 'tara.tcd.ie' or final.hostname.endswith('.tara.tcd.ie')):
+                      raise ValueError('Unexpected destination')
+                  return final, response.read(4_000_000).decode('utf-8',errors='replace')
+          def is_thesis(text):
+              text = html.unescape(text).casefold()
+              text = re.sub(r'[\s,]+', ' ', text)
+              return ('leo lundy' in text or 'lundy leo' in text) and ('marathon' in text or 'endurance' in text)
+          def check():
+              try:
+                  final, text = get(HANDLE)
+                  if is_thesis(text):
+                      return True
+                  # DSpace may render a generic HTML shell. Verify the actual item metadata.
+                  origin = 'https://' + final.netloc
+                  _, metadata = get(origin + '/server/api/pid/find?id=2262%2F113503')
+                  item = json.loads(metadata)
+                  return is_thesis(json.dumps(item)) and '113503' in json.dumps(item)
+              except Exception as error:
+                  print('Thesis not verified:', type(error).__name__)
+                  return False
+          status = {'available':check(),'checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          print(json.dumps(status))
+          with open(os.environ['STATUS_PATH'],'w') as f:
+              json.dump(status,f)
+              f.write('\n')
+          PY
+      - name: Publish status on a separate branch
+        env:
+          STATUS_PATH: ${{ runner.temp }}/tara-status.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin tara-status >/dev/null 2>&1; then
+            git fetch origin refs/heads/tara-status:refs/remotes/origin/tara-status
+            git checkout -B tara-status origin/tara-status
+          else
+            git checkout --orphan tara-status
+            git rm -rf .
+          fi
+          cp "$STATUS_PATH" tara-status.json
+          git add tara-status.json
+          git commit -m "Update TARA availability"
+          git push origin HEAD:tara-status
